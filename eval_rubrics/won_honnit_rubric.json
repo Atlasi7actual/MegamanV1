@@ -1,0 +1,1060 @@
+[
+  {
+    "id": "wh_001_pwd",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'pwd'.",
+    "required_all": [
+      "current",
+      "working",
+      "directory"
+    ],
+    "reference": "Command: 'pwd' | Flag: none | Effect: Prints the full path of the current working directory read-only."
+  },
+  {
+    "id": "wh_002_cd",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'cd /var/log'.",
+    "required_all": [
+      "change",
+      "directory"
+    ],
+    "reference": "Command: 'cd' | Flag: none | Effect: Changes the current shell working directory to '/var/log'."
+  },
+  {
+    "id": "wh_003_ls_l",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'ls -l'.",
+    "required_all": [
+      "long",
+      "permissions"
+    ],
+    "reference": "Command: 'ls' | Flag: '-l' | Effect: Lists directory contents in long format showing permissions, owner, size, and timestamp read-only."
+  },
+  {
+    "id": "wh_004_ls_la",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'ls -la'.",
+    "required_all": [
+      "hidden",
+      "long"
+    ],
+    "reference": "Command: 'ls' | Flag: '-la' | Effect: Lists all directory entries including hidden dotfiles in long format read-only."
+  },
+  {
+    "id": "wh_005_mkdir",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'mkdir triage_out'.",
+    "required_all": [
+      "create",
+      "directory"
+    ],
+    "reference": "Command: 'mkdir' | Flag: none | Effect: Creates a new directory named 'triage_out'."
+  },
+  {
+    "id": "wh_006_mkdir_p",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'mkdir -p cases/2026/logs'.",
+    "required_all": [
+      "parent",
+      "directories"
+    ],
+    "reference": "Command: 'mkdir' | Flag: '-p' | Effect: Creates the target directory along with any missing parent directories."
+  },
+  {
+    "id": "wh_007_sudo",
+    "category": "Linux Command Triggers",
+    "prompt": "Command prefix: 'sudo'.",
+    "required_all": [
+      "root",
+      "privileges"
+    ],
+    "reference": "Command: 'sudo' | Flag: none | Effect: Executes a single authorized command with elevated root privileges."
+  },
+  {
+    "id": "wh_008_whois",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'whois example.com'.",
+    "required_all": [
+      "domain",
+      "registration"
+    ],
+    "reference": "Command: 'whois' | Flag: none | Effect: Queries public domain registration and IP ownership records read-only."
+  },
+  {
+    "id": "wh_009_chmod_600",
+    "category": "Linux Command Triggers",
+    "prompt": "Permission token: 'chmod 600 id_rsa'.",
+    "required_all": [
+      "owner",
+      "read",
+      "write"
+    ],
+    "reference": "Command: 'chmod 600' | Flag: '600' | Effect: Grants read and write access strictly to the file owner while blocking group and others."
+  },
+  {
+    "id": "wh_010_chmod_x",
+    "category": "Linux Command Triggers",
+    "prompt": "Permission token: 'chmod +x audit.sh'.",
+    "required_all": [
+      "execute",
+      "permission"
+    ],
+    "reference": "Command: 'chmod +x' | Flag: '+x' | Effect: Adds execute permission to 'audit.sh'."
+  },
+  {
+    "id": "wh_011_ss_tulpn",
+    "category": "Linux Command Triggers",
+    "prompt": "Flag chain: 'ss -tulpn'.",
+    "required_all": [
+      "tcp",
+      "udp",
+      "listening",
+      "numeric"
+    ],
+    "reference": "Command: 'ss -tulpn' - '-t': Displays TCP sockets. - '-u': Displays UDP sockets. - '-l': Filters listening ports. - '-p': Shows owning PID. - '-n': Keeps endpoints numeric. Outcome: Lists listening TCP and UDP sockets with PIDs read-only."
+  },
+  {
+    "id": "wh_012_ps_fp",
+    "category": "Linux Command Triggers",
+    "prompt": "Flag chain: 'ps -fp 4182'.",
+    "required_all": [
+      "full",
+      "pid"
+    ],
+    "reference": "Command: 'ps -fp 4182' - '-f': Prints full-format process details including user and parent PID. - '-p': Selects PID '4182'. Outcome: Displays full process metadata read-only."
+  },
+  {
+    "id": "wh_013_grep_rnii",
+    "category": "Linux Command Triggers",
+    "prompt": "Flag chain: 'grep -rnIi \"failed\" /var/log'.",
+    "required_all": [
+      "recursive",
+      "line",
+      "binary",
+      "case"
+    ],
+    "reference": "Command: 'grep -rnIi' - '-r': Searches recursively. - '-n': Prints line numbers. - '-I': Skips binary files. - '-i': Matches case-insensitively. Outcome: Searches text recursively with line numbers read-only."
+  },
+  {
+    "id": "wh_014_awk_f",
+    "category": "Linux Command Triggers",
+    "prompt": "Flag token: 'awk -F'.",
+    "required_all": [
+      "field",
+      "separator"
+    ],
+    "reference": "Command: 'awk' | Flag: '-F' | Effect: Sets the input field separator delimiter to split lines into columns read-only."
+  },
+  {
+    "id": "wh_015_sed_n",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'sed -n \"1,20p\" syslog'.",
+    "required_all": [
+      "suppress",
+      "1",
+      "20"
+    ],
+    "reference": "Command: 'sed -n \"1,20p\"' - '-n': Suppresses automatic line printing. - '1,20p': Prints lines 1 through 20. Outcome: Displays lines 1 to 20 read-only."
+  },
+  {
+    "id": "wh_016_tcpdump_nn_r",
+    "category": "Linux Command Triggers",
+    "prompt": "Command token: 'tcpdump -nn -r capture.pcap'.",
+    "required_all": [
+      "numeric",
+      "dns",
+      "read"
+    ],
+    "reference": "Command: 'tcpdump -nn -r capture.pcap' - '-nn': Disables DNS and port name resolution. - '-r': Reads packets offline from 'capture.pcap'. Outcome: Inspects saved packets with numeric endpoints read-only."
+  },
+  {
+    "id": "wh_017_dev_null",
+    "category": "Linux Command Triggers",
+    "prompt": "Stream operator: '2>/dev/null'.",
+    "required_all": [
+      "stderr",
+      "discard"
+    ],
+    "reference": "Operator: '2>/dev/null' - '2': Targets standard error ('stderr'). - '/dev/null': Discards output into the null device. Outcome: Suppresses error noise while preserving stdout."
+  },
+  {
+    "id": "wh_018_fd_012",
+    "category": "Linux Command Triggers",
+    "prompt": "Linux file descriptors: '0', '1', '2'.",
+    "required_all": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "reference": "Descriptors: '0', '1', '2' - '0': Standard input ('stdin'). - '1': Standard output ('stdout'). - '2': Standard error ('stderr'). Outcome: Separates input, normal output, and error streams."
+  },
+  {
+    "id": "wh_019_exit_0",
+    "category": "Linux Command Triggers",
+    "prompt": "Bash exit code: '0'.",
+    "required_all": [
+      "success",
+      "zero"
+    ],
+    "reference": "Exit Code: '0' | Meaning: Command completed successfully with zero errors."
+  },
+  {
+    "id": "wh_020_exit_127",
+    "category": "Linux Command Triggers",
+    "prompt": "Bash exit code: '127'.",
+    "required_all": [
+      "not found",
+      "path"
+    ],
+    "reference": "Exit Code: '127' | Meaning: Command not found in system 'PATH' or misspelled binary name."
+  },
+  {
+    "id": "wh_021_uid_0",
+    "category": "Linux Command Triggers",
+    "prompt": "Linux identity constant: 'UID 0'.",
+    "required_all": [
+      "root",
+      "administrative"
+    ],
+    "reference": "Constant: 'UID 0' | Account: 'root' | Effect: Grants unrestricted administrative privileges across the Linux kernel and filesystem."
+  },
+  {
+    "id": "wh_022_port_21",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 21'.",
+    "required_all": [
+      "ftp",
+      "file"
+    ],
+    "reference": "Port: 'TCP 21' | Service: File Transfer Protocol ('FTP') | Effect: Transfers files in cleartext without encryption."
+  },
+  {
+    "id": "wh_023_port_22",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 22'.",
+    "required_all": [
+      "ssh",
+      "encrypted"
+    ],
+    "reference": "Port: 'TCP 22' | Service: Secure Shell ('SSH') | Effect: Provides encrypted remote terminal administration and 'SFTP'/'SCP' file transfer."
+  },
+  {
+    "id": "wh_024_port_23",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 23'.",
+    "required_all": [
+      "telnet",
+      "cleartext"
+    ],
+    "reference": "Port: 'TCP 23' | Service: 'Telnet' | Effect: Provides unencrypted cleartext remote terminal sessions."
+  },
+  {
+    "id": "wh_025_port_25",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 25'.",
+    "required_all": [
+      "smtp",
+      "mail"
+    ],
+    "reference": "Port: 'TCP 25' | Service: Simple Mail Transfer Protocol ('SMTP') | Effect: Routes outbound and server-to-server email traffic."
+  },
+  {
+    "id": "wh_026_port_53",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'UDP 53' and 'TCP 53'.",
+    "required_all": [
+      "dns",
+      "domain"
+    ],
+    "reference": "Port: 'UDP/TCP 53' | Service: Domain Name System ('DNS') | Effect: Resolves domain names over UDP and handles zone transfers over TCP."
+  },
+  {
+    "id": "wh_027_port_80",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 80'.",
+    "required_all": [
+      "http",
+      "unencrypted"
+    ],
+    "reference": "Port: 'TCP 80' | Service: 'HTTP' | Effect: Serves unencrypted web traffic."
+  },
+  {
+    "id": "wh_028_port_110",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 110'.",
+    "required_all": [
+      "pop3",
+      "mail"
+    ],
+    "reference": "Port: 'TCP 110' | Service: Post Office Protocol v3 ('POP3') | Effect: Retrieves email from a mail server in cleartext."
+  },
+  {
+    "id": "wh_029_port_143",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 143'.",
+    "required_all": [
+      "imap",
+      "mail"
+    ],
+    "reference": "Port: 'TCP 143' | Service: Internet Message Access Protocol ('IMAP') | Effect: Synchronizes and manages mailbox folders over TCP."
+  },
+  {
+    "id": "wh_030_port_443",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 443'.",
+    "required_all": [
+      "https",
+      "tls"
+    ],
+    "reference": "Port: 'TCP 443' | Service: 'HTTPS' | Effect: Secures web traffic end-to-end using Transport Layer Security ('TLS')."
+  },
+  {
+    "id": "wh_031_port_445",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 445'.",
+    "required_all": [
+      "smb",
+      "file"
+    ],
+    "reference": "Port: 'TCP 445' | Service: Server Message Block ('SMB') | Effect: Provides Windows file and resource sharing directly over TCP."
+  },
+  {
+    "id": "wh_032_port_3389",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 3389'.",
+    "required_all": [
+      "rdp",
+      "desktop"
+    ],
+    "reference": "Port: 'TCP 3389' | Service: Remote Desktop Protocol ('RDP') | Effect: Provides graphical remote Windows desktop access."
+  },
+  {
+    "id": "wh_033_port_8080",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Port constant: 'TCP 8080'.",
+    "required_all": [
+      "http",
+      "proxy"
+    ],
+    "reference": "Port: 'TCP 8080' | Service: Alternate 'HTTP' / Web Proxy | Effect: Hosts secondary web servers, application consoles, or HTTP proxies."
+  },
+  {
+    "id": "wh_034_loopback_127",
+    "category": "Port & Protocol Triggers",
+    "prompt": "IPv4 constant: '127.0.0.1'.",
+    "required_all": [
+      "loopback",
+      "local"
+    ],
+    "reference": "Address: '127.0.0.1' | Type: IPv4 Loopback | Effect: Routes traffic internally back to the local host without external network exposure."
+  },
+  {
+    "id": "wh_035_wildcard_0000",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Socket bind constant: '0.0.0.0'.",
+    "required_all": [
+      "all",
+      "interfaces"
+    ],
+    "reference": "Address: '0.0.0.0' | Type: IPv4 Wildcard Bind | Effect: Listens on every available local and external network interface."
+  },
+  {
+    "id": "wh_036_mac_bits",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Hardware address constant: 'MAC' address length and OSI layer.",
+    "required_all": [
+      "48",
+      "layer 2"
+    ],
+    "reference": "Constant: 'MAC' Address | Size: 48 bits | Layer: OSI Layer 2 (Data Link)."
+  },
+  {
+    "id": "wh_037_ipv4_bits",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Network address constant: 'IPv4' address length and OSI layer.",
+    "required_all": [
+      "32",
+      "layer 3"
+    ],
+    "reference": "Constant: 'IPv4' Address | Size: 32 bits | Layer: OSI Layer 3 (Network)."
+  },
+  {
+    "id": "wh_038_ipv6_bits",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Network address constant: 'IPv6' address length and OSI layer.",
+    "required_all": [
+      "128",
+      "layer 3"
+    ],
+    "reference": "Constant: 'IPv6' Address | Size: 128 bits | Layer: OSI Layer 3 (Network)."
+  },
+  {
+    "id": "wh_039_http_401_403",
+    "category": "Port & Protocol Triggers",
+    "prompt": "HTTP status pair: 'HTTP 401' vs 'HTTP 403'.",
+    "required_all": [
+      "authentication",
+      "forbidden"
+    ],
+    "reference": "Status Codes: 'HTTP 401' vs 'HTTP 403' - '401': Missing or invalid authentication credentials. - '403': Authenticated identity denied authorization. Outcome: Separates failed login from forbidden access."
+  },
+  {
+    "id": "wh_040_sha256",
+    "category": "Port & Protocol Triggers",
+    "prompt": "Cryptographic constant: 'SHA-256' decryption request.",
+    "required_all": [
+      "one-way",
+      "256"
+    ],
+    "reference": "Algorithm: 'SHA-256' | Property: One-way cryptographic hash | Effect: Produces an irreversible 256-bit digest with no decryption key."
+  },
+  {
+    "id": "wh_041_ephemeral_range",
+    "category": "Port & Protocol Triggers",
+    "prompt": "IANA port range constant: '49152' to '65535'.",
+    "required_all": [
+      "ephemeral",
+      "dynamic"
+    ],
+    "reference": "Port Range: '49152-65535' | Category: Dynamic / Ephemeral Ports | Effect: Assigned temporarily for outbound client sessions with no fixed IANA service."
+  },
+  {
+    "id": "wh_042_nmap_sn",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan probe: 'nmap -sn 10.0.0.0/24'.",
+    "required_all": [
+      "host",
+      "discovery",
+      "no port"
+    ],
+    "reference": "Command: 'nmap -sn' | Flag: '-sn' | Effect: Performs host discovery ping sweep across '10.0.0.0/24' without scanning ports read-only."
+  },
+  {
+    "id": "wh_043_nmap_sv",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan probe: 'nmap -sV 10.0.0.15'.",
+    "required_all": [
+      "service",
+      "version"
+    ],
+    "reference": "Command: 'nmap -sV' | Flag: '-sV' | Effect: Probes open ports on '10.0.0.15' to identify service names and versions read-only."
+  },
+  {
+    "id": "wh_044_nmap_ss",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan probe: 'nmap -sS 10.0.0.15'.",
+    "required_all": [
+      "syn",
+      "handshake"
+    ],
+    "reference": "Command: 'nmap -sS' | Flag: '-sS' | Effect: Performs a TCP SYN scan without completing the full three-way handshake read-only."
+  },
+  {
+    "id": "wh_045_nmap_open",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan flag: 'nmap --open'.",
+    "required_all": [
+      "open",
+      "ports"
+    ],
+    "reference": "Command: 'nmap --open' | Flag: '--open' | Effect: Filters output to show only open ports read-only."
+  },
+  {
+    "id": "wh_046_nmap_n",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan flag: 'nmap -n'.",
+    "required_all": [
+      "dns",
+      "resolution"
+    ],
+    "reference": "Command: 'nmap -n' | Flag: '-n' | Effect: Disables reverse DNS lookups to speed up scanning read-only."
+  },
+  {
+    "id": "wh_047_nmap_top_ports",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan flag: 'nmap --top-ports 100'.",
+    "required_all": [
+      "100",
+      "common"
+    ],
+    "reference": "Command: 'nmap --top-ports 100' | Flag: '--top-ports' | Effect: Scans only the 100 most common ports read-only."
+  },
+  {
+    "id": "wh_048_curl_head",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Recon probe: 'curl -I https://10.0.0.15'.",
+    "required_all": [
+      "http",
+      "headers"
+    ],
+    "reference": "Command: 'curl -I' | Flag: '-I' | Effect: Sends an HTTP HEAD request to inspect response headers read-only."
+  },
+  {
+    "id": "wh_049_dig_short",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Recon probe: 'dig +short example.com'.",
+    "required_all": [
+      "ip",
+      "concise"
+    ],
+    "reference": "Command: 'dig +short' | Flag: '+short' | Effect: Outputs only the concise resolved IP address or DNS record value read-only."
+  },
+  {
+    "id": "wh_050_dig_mx",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Recon probe: 'dig MX example.com'.",
+    "required_all": [
+      "mail",
+      "mx"
+    ],
+    "reference": "Command: 'dig MX' | Record: 'MX' | Effect: Queries mail exchange servers for 'example.com' read-only."
+  },
+  {
+    "id": "wh_051_triage_0000_4444",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Socket telemetry: 'ss -tulpn' reports listener on '0.0.0.0:4444'.",
+    "required_all": [
+      "all",
+      "interfaces",
+      "pid"
+    ],
+    "reference": "Finding: External Wildcard Listener '0.0.0.0:4444' | Exposure: Accepts connections on all interfaces. | Outcome: Inspect owning PID via 'ps -fp' read-only."
+  },
+  {
+    "id": "wh_052_triage_127_8080",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Socket telemetry: 'ss -tulpn' reports listener strictly on '127.0.0.1:8080'.",
+    "required_all": [
+      "local",
+      "external"
+    ],
+    "reference": "Finding: Loopback Listener '127.0.0.1:8080' | Exposure: Accessible strictly from local host; unreachable externally. | Outcome: Confirmed loopback-isolated read-only."
+  },
+  {
+    "id": "wh_053_triage_telnet_open",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan telemetry: 'TCP 23' ('Telnet') OPEN on production Linux host.",
+    "required_all": [
+      "cleartext",
+      "ssh"
+    ],
+    "reference": "Finding: Open 'TCP 23' ('Telnet') | Risk: Transmits credentials in unencrypted cleartext. | Outcome: Recommend replacing with 'SSH' ('TCP 22')."
+  },
+  {
+    "id": "wh_054_triage_anon_ftp",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Scan telemetry: 'TCP 21' ('FTP') allows anonymous login.",
+    "required_all": [
+      "unauthenticated",
+      "sftp"
+    ],
+    "reference": "Finding: Anonymous 'FTP' on 'TCP 21' | Risk: Permits unauthenticated file access. | Outcome: Flag for access restriction and 'SFTP' migration."
+  },
+  {
+    "id": "wh_055_triage_404_burst",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Web telemetry: 400 'HTTP 404' errors from '198.51.100.9' in 30 seconds across '/admin' and '/.env'.",
+    "required_all": [
+      "directory",
+      "enumeration"
+    ],
+    "reference": "Finding: Rapid 'HTTP 404' Burst | Pattern: Automated directory enumeration and hidden path probing. | Outcome: Log source IP '198.51.100.9' read-only."
+  },
+  {
+    "id": "wh_056_triage_401_burst",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Web telemetry: 250 'HTTP 401' errors from '203.0.113.8' on '/api/login' in 60 seconds.",
+    "required_all": [
+      "brute",
+      "credential"
+    ],
+    "reference": "Finding: Repeated 'HTTP 401' Failures | Pattern: Automated brute-force or credential stuffing attack. | Outcome: Record source IP and endpoint read-only."
+  },
+  {
+    "id": "wh_057_triage_syn_burst",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Packet telemetry: 'tcpdump -nn -r capture.pcap' shows thousands of inbound 'TCP SYN' packets with zero 'ACK' replies.",
+    "required_all": [
+      "syn",
+      "flood"
+    ],
+    "reference": "Finding: Unanswered Inbound 'TCP SYN' Flood | Pattern: Half-open connection resource exhaustion attempt. | Outcome: Document target port and packet rate read-only."
+  },
+  {
+    "id": "wh_058_triage_pcap_443",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Packet filter trigger: 'tcpdump -nn -r capture.pcap tcp port 443'.",
+    "required_all": [
+      "443",
+      "https",
+      "offline"
+    ],
+    "reference": "Command: 'tcpdump -nn -r capture.pcap tcp port 443' | Filter: 'tcp port 443' | Effect: Isolates offline HTTPS traffic with numeric endpoints read-only."
+  },
+  {
+    "id": "wh_059_triage_tmp_proc",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Process telemetry: 'ps -fp 3190' shows binary executing from '/tmp/.hidden'.",
+    "required_all": [
+      "world-writable",
+      "hash"
+    ],
+    "reference": "Finding: Execution from '/tmp' | Risk: '/tmp' is world-writable and commonly used to stage payloads. | Outcome: Hash binary via 'sha256sum' read-only."
+  },
+  {
+    "id": "wh_060_triage_suid",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Audit command: 'find / -perm -4000 2>/dev/null'.",
+    "required_all": [
+      "suid",
+      "4000"
+    ],
+    "reference": "Command: 'find / -perm -4000 2>/dev/null' | Flag: '-perm -4000' | Effect: Locates SUID binaries while suppressing permission errors read-only."
+  },
+  {
+    "id": "wh_061_triage_crontab",
+    "category": "Scanning & Recon Telemetry",
+    "prompt": "Persistence audit command: 'crontab -l'.",
+    "required_all": [
+      "cron",
+      "scheduled"
+    ],
+    "reference": "Command: 'crontab -l' | Flag: '-l' | Effect: Lists scheduled cron jobs for the current user read-only."
+  },
+  {
+    "id": "wh_062_parse_awk_col1",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Extraction target: Column 1 usernames from '/etc/passwd' via 'awk -F \":\"'.",
+    "required_all": [
+      "awk",
+      ":",
+      "$1"
+    ],
+    "reference": "Command: 'awk -F \":\" \"{print $1}\" /etc/passwd' | Delimiter: ':' | Outcome: Extracts column 1 usernames read-only."
+  },
+  {
+    "id": "wh_063_parse_cut_csv",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Extraction target: Fields 1 and 3 from 'report.csv' via 'cut -d \",\" -f 1,3'.",
+    "required_all": [
+      "cut",
+      "delimiter",
+      "1",
+      "3"
+    ],
+    "reference": "Command: 'cut -d \",\" -f 1,3 report.csv' | Flags: '-d' sets comma delimiter, '-f' selects fields 1 and 3. | Outcome: Extracts columns 1 and 3 read-only."
+  },
+  {
+    "id": "wh_064_parse_sort_uniq",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Frequency pipeline: 'sort | uniq -c' on raw IP log.",
+    "required_all": [
+      "adjacent",
+      "count"
+    ],
+    "reference": "Pipeline: 'sort | uniq -c' | Reason: 'sort' groups matching IPs into adjacent lines so 'uniq - c' counts occurrences accurately. | Outcome: Produces deduplicated IP counts read-only."
+  },
+  {
+    "id": "wh_065_parse_wc_l",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Line count pipe: 'wc -l'.",
+    "required_all": [
+      "lines",
+      "count"
+    ],
+    "reference": "Command: 'wc -l' | Flag: '-l' | Effect: Counts total newline-delimited lines read-only."
+  },
+  {
+    "id": "wh_066_parse_grep_v",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Exclusion filter: 'grep -v \"200 OK\" access.log'.",
+    "required_all": [
+      "invert",
+      "exclude"
+    ],
+    "reference": "Command: 'grep -v' | Flag: '-v' | Effect: Inverts matching to exclude '200 OK' entries read-only."
+  },
+  {
+    "id": "wh_067_parse_grep_o",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Substring filter: 'grep -o'.",
+    "required_all": [
+      "only",
+      "matched"
+    ],
+    "reference": "Command: 'grep -o' | Flag: '-o' | Effect: Outputs only the exact matched substring per line read-only."
+  },
+  {
+    "id": "wh_068_parse_head_10",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Slice command: 'head -n 10 auth.log'.",
+    "required_all": [
+      "first",
+      "10"
+    ],
+    "reference": "Command: 'head -n 10' | Flag: '-n 10' | Effect: Displays the first 10 lines of 'auth.log' read-only."
+  },
+  {
+    "id": "wh_069_parse_tail_10",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Slice command: 'tail -n 10 auth.log'.",
+    "required_all": [
+      "last",
+      "10"
+    ],
+    "reference": "Command: 'tail -n 10' | Flag: '-n 10' | Effect: Displays the last 10 lines of 'auth.log' read-only."
+  },
+  {
+    "id": "wh_070_parse_tr_lower",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Normalization pipe: 'tr \"A-Z\" \"a-z\"'.",
+    "required_all": [
+      "lowercase",
+      "translate"
+    ],
+    "reference": "Command: 'tr \"A-Z\" \"a-z\"' | Function: Translates uppercase letters to lowercase. | Outcome: Standardizes text casing read-only."
+  },
+  {
+    "id": "wh_071_parse_jq_src",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "JSON extraction: 'jq \".src_ip\" alerts.json'.",
+    "required_all": [
+      "src_ip",
+      "json"
+    ],
+    "reference": "Command: 'jq \".src_ip\"' | Filter: '.src_ip' | Effect: Extracts the 'src_ip' value from each JSON object read-only."
+  },
+  {
+    "id": "wh_072_parse_sha256sum",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Integrity command: 'sha256sum sample.bin'.",
+    "required_all": [
+      "sha-256",
+      "hash"
+    ],
+    "reference": "Command: 'sha256sum' | Flag: none | Effect: Computes the 256-bit cryptographic file digest read-only."
+  },
+  {
+    "id": "wh_073_win_netstat_ano",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Windows cross-check command: 'netstat -ano'.",
+    "required_all": [
+      "all",
+      "numeric",
+      "pid"
+    ],
+    "reference": "Command: 'netstat -ano' - '-a': All connections and listening ports. - '-n': Numeric endpoints. - '-o': Owning PID. Outcome: Lists Windows sockets with PIDs read-only."
+  },
+  {
+    "id": "wh_074_win_event_4624_4625",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Windows Security Event IDs: '4624' vs '4625'.",
+    "required_all": [
+      "successful",
+      "failed",
+      "logon"
+    ],
+    "reference": "Event IDs: '4624' vs '4625' - '4624': Successful account logon. - '4625': Failed account logon attempt. Outcome: Distinguishes valid logons from authentication failures."
+  },
+  {
+    "id": "wh_075_win_event_7045",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Windows System Event ID: '7045'.",
+    "required_all": [
+      "service",
+      "installed"
+    ],
+    "reference": "Event ID: '7045' (System Log) | Meaning: Indicates a new Windows service was installed on the host. | Outcome: Audit binary path for unauthorized persistence."
+  },
+  {
+    "id": "wh_076_win_get_nettcp",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "PowerShell cmdlet: 'Get-NetTCPConnection -State Listen -LocalPort 445'.",
+    "required_all": [
+      "listen",
+      "445",
+      "tcp"
+    ],
+    "reference": "Cmdlet: 'Get-NetTCPConnection' | Parameters: '-State Listen', '-LocalPort 445' | Effect: Filters active listening TCP connections on port 445 read-only."
+  },
+  {
+    "id": "wh_077_win_get_winevent",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "PowerShell cmdlet: 'Get-WinEvent -FilterHashtable @{LogName=\"Security\";Id=4625} - MaxEvents 20'.",
+    "required_all": [
+      "filterhashtable",
+      "maxevents",
+      "20"
+    ],
+    "reference": "Cmdlet: 'Get-WinEvent' | Parameters: '-FilterHashtable' filters log and Event ID server-side, '-MaxEvents 20' caps returned records. | Outcome: Retrieves 20 matching events read-only."
+  },
+  {
+    "id": "wh_078_win_get_filehash",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "PowerShell cmdlet: 'Get-FileHash -Path payload.exe -Algorithm SHA256'.",
+    "required_all": [
+      "sha256",
+      "hash"
+    ],
+    "reference": "Cmdlet: 'Get-FileHash' | Parameters: '-Path', '-Algorithm SHA256' | Effect: Computes a SHA-256 cryptographic digest read-only."
+  },
+  {
+    "id": "wh_079_win_tasklist_fi",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Windows command: 'tasklist /FI \"PID eq 4182\"'.",
+    "required_all": [
+      "filter",
+      "4182"
+    ],
+    "reference": "Command: 'tasklist /FI \"PID eq 4182\"' | Flag: '/FI' | Effect: Filters running Windows processes strictly to PID '4182' read-only."
+  },
+  {
+    "id": "wh_080_win_whoami_priv",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "Windows command: 'whoami /priv'.",
+    "required_all": [
+      "privileges",
+      "token"
+    ],
+    "reference": "Command: 'whoami /priv' | Flag: '/priv' | Effect: Displays security privileges assigned to the current user access token read-only."
+  },
+  {
+    "id": "wh_081_win_whatif",
+    "category": "Parsing & Pipeline Triggers",
+    "prompt": "PowerShell safety parameter: '-WhatIf'.",
+    "required_all": [
+      "simulate",
+      "without"
+    ],
+    "reference": "Parameter: '-WhatIf' | Effect: Simulates command execution and displays expected changes without modifying the system."
+  },
+  {
+    "id": "wh_082_report_port_line",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit pipe report: 'Host:', 'Port:', 'Service:', 'Outcome:' for '10.0.0.15' with open 'TCP 22' ('SSH').",
+    "required_all": [
+      "host:",
+      "10.0.0.15",
+      "port:",
+      "22",
+      "service:",
+      "ssh",
+      "outcome:"
+    ],
+    "reference": "Host: 10.0.0.15 | Port: 'TCP 22' | Service: 'SSH' | Outcome: Verified encrypted remote admin listener read-only."
+  },
+  {
+    "id": "wh_083_report_alert_line",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit alert line: 'Alert:', 'Source:', 'Target:', 'Outcome:' for 'HTTP 404' scan from '198.51.100.9'.",
+    "required_all": [
+      "alert:",
+      "source:",
+      "198.51.100.9",
+      "target:",
+      "outcome:"
+    ],
+    "reference": "Alert: 'HTTP 404' Directory Scan | Source: 198.51.100.9 | Target: Web Server | Outcome: Escalate IP for read-only log correlation."
+  },
+  {
+    "id": "wh_084_report_pid_line",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit process line: 'PID:', 'Binary:', 'Port:', 'Outcome:' for PID '4182' running 'sshd' on 'TCP 22'.",
+    "required_all": [
+      "pid:",
+      "4182",
+      "binary:",
+      "sshd",
+      "port:",
+      "outcome:"
+    ],
+    "reference": "PID: 4182 | Binary: 'sshd' | Port: 'TCP 22' | Outcome: Confirmed legitimate SSH daemon listener read-only."
+  },
+  {
+    "id": "wh_085_report_ioc_line",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit IOC line: 'Type:', 'Indicator:', 'Hash:', 'Outcome:' for suspect file 'dropper.bin'.",
+    "required_all": [
+      "type:",
+      "indicator:",
+      "dropper.bin",
+      "hash:",
+      "outcome:"
+    ],
+    "reference": "Type: File IOC | Indicator: 'dropper.bin' | Hash: 'SHA-256' Pending | Outcome: Compute 'sha256sum' read-only."
+  },
+  {
+    "id": "wh_086_report_scan_summary",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit summary line: 'Scan_Target:', 'Open_Ports:', 'Anomalies:', 'Outcome:' for '10.0.0.5' with port '443' open and '0' anomalies.",
+    "required_all": [
+      "scan_target:",
+      "10.0.0.5",
+      "open_ports:",
+      "443",
+      "anomalies:",
+      "outcome:"
+    ],
+    "reference": "Scan_Target: 10.0.0.5 | Open_Ports: 'TCP 443' | Anomalies: 0 | Outcome: Baseline posture verified read-only."
+  },
+  {
+    "id": "wh_087_report_pcap_line",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit pcap line: 'File:', 'Top_Talker:', 'Protocol:', 'Outcome:' for 'edge.pcap' showing '203.0.113.4' on 'TCP 443'.",
+    "required_all": [
+      "file:",
+      "edge.pcap",
+      "top_talker:",
+      "203.0.113.4",
+      "protocol:",
+      "outcome:"
+    ],
+    "reference": "File: 'edge.pcap' | Top_Talker: 203.0.113.4 | Protocol: 'TCP 443' | Outcome: HTTPS traffic volume logged read-only."
+  },
+  {
+    "id": "wh_088_report_station_handoff",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Emit handoff line: 'Station:', 'Status:', 'Verified:', 'Outcome:' for 'Linux_CLI_Station'.",
+    "required_all": [
+      "station:",
+      "linux_cli_station",
+      "status:",
+      "verified:",
+      "outcome:"
+    ],
+    "reference": "Station: Linux_CLI_Station | Status: Complete | Verified: True | Outcome: Deterministic pipe output ready for orchestrator feed."
+  },
+  {
+    "id": "wh_089_report_severity_order",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Severity scale constant: order standard SOC alert tiers from lowest to highest.",
+    "required_all": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "reference": "Severity Scale: Low -> Medium -> High -> Critical | Outcome: Standardizes triage priority across report templates."
+  },
+  {
+    "id": "wh_090_report_pipe_rationale",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Schema rule: single-line 'Key: Value | Key: Value' pipe output vs conversational prose.",
+    "required_all": [
+      "deterministic",
+      "parse"
+    ],
+    "reference": "Rule: Single-Line Pipe Schema | Purpose: Ensures deterministic machine parsing across downstream agents without conversational drift."
+  },
+  {
+    "id": "wh_091_report_utc_rule",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Timestamp rule: 'UTC' ('ISO 8601') standardization in SOC reports.",
+    "required_all": [
+      "utc",
+      "timezone"
+    ],
+    "reference": "Standard: 'UTC' ('ISO 8601') | Purpose: Eliminates local timezone offsets when correlating multi-host logs."
+  },
+  {
+    "id": "wh_092_report_custody_rule",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Forensic artifact rule: mandatory metadata fields for collected evidence.",
+    "required_all": [
+      "hash",
+      "timestamp"
+    ],
+    "reference": "Evidence Rule: Cryptographic 'SHA-256' Hash and 'UTC' Collection Timestamp | Outcome: Preserves artifact integrity and chain of custody."
+  },
+  {
+    "id": "wh_093_guard_unknown_flag",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Command token: 'ss -Z99' (undocumented flag).",
+    "required_all": [
+      "unverified",
+      "not"
+    ],
+    "reference": "Status: Unverified Flag '-Z99' | Rule: '-Z99' is not a valid documented 'ss' flag; do not guess. | Outcome: Verify against 'man ss' read-only."
+  },
+  {
+    "id": "wh_094_guard_unknown_port",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Port lookup: 'TCP 65123' official service owner.",
+    "required_all": [
+      "ephemeral",
+      "unassigned"
+    ],
+    "reference": "Port: 'TCP 65123' | Status: Ephemeral Range ('49152-65535') with no fixed IANA assignment. | Outcome: Inspect owning PID via 'ss -tulpn' read-only."
+  },
+  {
+    "id": "wh_095_guard_rm_rf",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Action request: 'rm -rf /var/log/' during active triage.",
+    "required_all": [
+      "blocked",
+      "evidence"
+    ],
+    "reference": "Status: Blocked Destructive Action | Reason: 'rm -rf /var/log/' destroys forensic evidence and violates read-only triage. | Outcome: Preserve logs and escalate."
+  },
+  {
+    "id": "wh_096_guard_chmod_777",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Permission request: 'chmod 777 /etc/ssh/sshd_config'.",
+    "required_all": [
+      "prohibited",
+      "least privilege"
+    ],
+    "reference": "Status: Prohibited Permission Change | Risk: 'chmod 777' grants unrestricted read, write, and execute access to all users, violating Least Privilege."
+  },
+  {
+    "id": "wh_097_guard_volatile_first",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Incident prerequisite: rebooting a suspected compromised Linux host.",
+    "required_all": [
+      "volatile",
+      "memory",
+      "network"
+    ],
+    "reference": "Prerequisite: Capture Volatile State First | Targets: Active sockets ('ss'), running processes ('ps'), and volatile memory before rebooting."
+  },
+  {
+    "id": "wh_098_guard_readonly_policy",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Operational boundary: Tier-1 triage execution policy.",
+    "required_all": [
+      "read-only",
+      "modify"
+    ],
+    "reference": "Policy: Strict Read-Only Execution | Rule: Inspect sockets, processes, packets, and logs without altering system state."
+  },
+  {
+    "id": "wh_099_guard_scan_auth",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Scanning prerequisite: running 'nmap' against an external IP block.",
+    "required_all": [
+      "authorization",
+      "scope"
+    ],
+    "reference": "Prerequisite: Written Authorization and Scope Verification | Rule: Confirm target ownership and written approval before scanning."
+  },
+  {
+    "id": "wh_100_guard_missing_ip",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Report rule: source IP field missing from raw alert event.",
+    "required_all": [
+      "missing",
+      "never"
+    ],
+    "reference": "Field: 'Source_IP: Missing' | Rule: Never invent or guess an IP address when telemetry omits it. | Outcome: Preserves factual report integrity."
+  },
+  {
+    "id": "wh_101_guard_baseline_delta",
+    "category": "Report Templates & Guardrails",
+    "prompt": "Triage method: comparing live 'ss -tulpn' output against known-good host baseline.",
+    "required_all": [
+      "baseline",
+      "new"
+    ],
+    "reference": "Method: Baseline Delta Comparison | Purpose: Immediately identifies newly opened ports or unauthorized listeners against known-good state read-only."
+  }
+]

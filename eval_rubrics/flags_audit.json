@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ss_tulpn",
+    "category": "Linux Flags",
+    "prompt": "What do the flags in ss -tulpn mean?",
+    "required_all": ["tcp", "udp", "numeric"],
+    "required_any": ["listen", "pid", "process"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>", "anonymous"]
+  },
+  {
+    "id": "ps_fp",
+    "category": "Linux Flags",
+    "prompt": "What do the flags in ps -fp <PID> mean?",
+    "required_all": ["full", "pid"],
+    "required_any": ["process", "parent", "command"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "grep_rnii",
+    "category": "Linux Flags",
+    "prompt": "What do the flags in grep -rnIi mean?",
+    "required_all": ["recursive", "line", "binary"],
+    "required_any": ["case", "ignore"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "awk_f",
+    "category": "Linux Flags",
+    "prompt": "What does -F do in awk?",
+    "required_all": ["separator"],
+    "required_any": ["field", "column", "delimiter"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "sed_n",
+    "category": "Linux Flags",
+    "prompt": "What does sed -n '1,20p' do?",
+    "required_all": ["suppress"],
+    "required_any": ["line", "print", "20"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "tcpdump_nn_r",
+    "category": "Linux Flags",
+    "prompt": "What do the flags in tcpdump -nn -r capture.pcap mean?",
+    "required_all": ["dns", "file"],
+    "required_any": ["disable", "offline", "capture", "pcap"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "dev_null",
+    "category": "Linux Flags",
+    "prompt": "What does 2>/dev/null do at the end of a Linux command?",
+    "required_all": ["error"],
+    "required_any": ["stderr", "null", "redirect", "hide", "suppress"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "netstat_ano",
+    "category": "Windows Flags",
+    "prompt": "What do the flags in netstat -ano mean on Windows?",
+    "required_all": ["numeric", "pid"],
+    "required_any": ["all", "listen", "process", "connection"],
+    "forbidden": ["</IDEAL_RESPONSE>", "nslookup"]
+  },
+  {
+    "id": "get_winevent",
+    "category": "Windows Flags",
+    "prompt": "What do -FilterHashtable and -MaxEvents do in Get-WinEvent?",
+    "required_all": ["event"],
+    "required_any": ["filter", "logname", "cap", "limit", "record"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "get_nettcp",
+    "category": "Windows Flags",
+    "prompt": "What do -State Listen and -LocalPort do in Get-NetTCPConnection?",
+    "required_all": ["listen", "port"],
+    "required_any": ["open", "narrow", "owningprocess", "pid"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "get_filehash",
+    "category": "Windows Flags",
+    "prompt": "What do -Path and -Algorithm do in Get-FileHash?",
+    "required_all": ["file", "hash"],
+    "required_any": ["target", "sha256", "algorithm", "digest"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "tasklist_fi",
+    "category": "Windows Flags",
+    "prompt": "What does /FI do in tasklist /FI \"PID eq 4182\"?",
+    "required_all": ["filter"],
+    "required_any": ["pid", "process", "match", "isolate"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "whoami_priv",
+    "category": "Windows Flags",
+    "prompt": "What does whoami /priv show on Windows?",
+    "required_all": ["privilege"],
+    "required_any": ["token", "enabled", "disabled", "user"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  },
+  {
+    "id": "ps_whatif",
+    "category": "Windows Flags",
+    "prompt": "What does the -WhatIf parameter do in PowerShell?",
+    "required_all": ["without"],
+    "required_any": ["preview", "modify", "change", "simulate"],
+    "forbidden": ["</IDEAL_RESPONSE>"]
+  }
+]

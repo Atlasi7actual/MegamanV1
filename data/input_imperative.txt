@@ -1,0 +1,258 @@
+<USER_PROMPT>
+Explain the -t flag in ss.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | Flag: -t | Effect: Displays TCP sockets.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -u flag in ss.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | Flag: -u | Effect: Displays UDP sockets.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -l flag in ss.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | Flag: -l | Effect: Filters for listening ports.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -p flag in ss.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | Flag: -p | Effect: Displays the owning process name and PID.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -n flag in ss.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | Flag: -n | Effect: Keeps IP addresses and ports numeric without DNS resolution.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -f flag in ps.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | Flag: -f | Effect: Prints full-format process details including user, parent PID, start time, and command arguments.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -p flag in ps.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | Flag: -p | Effect: Selects the exact target Process ID (PID) to inspect.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -r flag in grep.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | Flag: -r | Effect: Searches directories recursively.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -n flag in grep.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | Flag: -n | Effect: Prints matching line numbers.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -I flag in grep.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | Flag: -I | Effect: Skips binary files so binary bytes do not flood output.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -F flag in awk.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: awk | Flag: -F | Effect: Sets the input field separator delimiter (such as -F ":" for /etc/passwd) to split columns cleanly.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Describe what the -F flag does in awk.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Executing awk -F sets the input field separator character so each delimited column maps cleanly to $1, $2, and subsequent fields.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -nn flag in tcpdump.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump | Flag: -nn | Effect: Disables DNS hostname resolution and port-name lookups.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -r flag in tcpdump.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump | Flag: -r | Effect: Reads packets offline from a saved capture file instead of a live interface.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain what 2>/dev/null does at the end of a Linux command.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Operator: 2>/dev/null | Target: File Descriptor 2 (stderr) | Effect: Redirects standard error messages to the null device to suppress Permission denied noise while keeping standard output visible.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -a flag in netstat on Windows.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | Flag: -a | Effect: Displays all active connections and listening ports.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -n flag in netstat on Windows.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | Flag: -n | Effect: Displays IP addresses and port numbers in numeric form without DNS lookups.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -o flag in netstat on Windows.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | Flag: -o | Effect: Displays the owning Process ID (PID) for each connection or listening port.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the /FI flag in tasklist.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tasklist | Flag: /FI | Effect: Applies a filter condition (such as PID eq 4182) to isolate matching running Windows processes read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the /priv flag in whoami on Windows.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: whoami /priv | Effect: Displays the security privileges assigned to the current Windows user token and whether each privilege is Enabled or Disabled.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -WhatIf parameter in PowerShell.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Parameter: -WhatIf | Effect: Simulates and previews the exact changes a PowerShell cmdlet would make without modifying files, processes, or system settings.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Identify the service that uses TCP port 22.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 22 | Service: Secure Shell (SSH) | Purpose: Provides encrypted remote terminal administration, command execution, and secure file transfer (SFTP/SCP).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Identify the service that uses TCP port 445.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 445 | Service: Server Message Block (SMB) | Purpose: Provides Windows file sharing, printer sharing, and administrative network shares over TCP/IP.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Contrast Windows Event ID 4624 with Event ID 4625.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+- Event ID 4624: Logs a successful Windows account logon. - Event ID 4625: Logs a failed Windows account logon attempt, helping analysts detect password brute-force attacks.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain what Windows Event ID 7045 indicates.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 7045 (System Log) | Meaning: Indicates that a new Windows service was installed on the host, which analysts audit closely for unauthorized persistence.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Contrast HTTP 401 with HTTP 403.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+- HTTP 401 Unauthorized: Valid login credentials are missing or invalid. - HTTP 403 Forbidden: The server recognized the client identity but denies permission to access the resource.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain what exit code 127 means in Bash.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 127 (Bash) | Meaning: Command not found — indicates the requested binary or script is misspelled or missing from the system PATH.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain why a SHA-256 hash cannot be decrypted.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Algorithm: SHA-256 | Property: One-way cryptographic hash function | Reason: Produces a fixed 256-bit digest with no decryption key, making it mathematically irreversible so original input cannot be decrypted.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain what repeated HTTP 404 responses from one IP suggest.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Signal: Repeated HTTP 404 Not Found responses from one source IP | Meaning: Suggests automated directory enumeration, path guessing, or web vulnerability scanning.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -i flag in grep.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | Flag: -i | Effect: Ignores case differences.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -n flag in sed.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sed | Flag: -n | Effect: Suppresses default printing of every line.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -FilterHashtable parameter in Get-WinEvent.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-WinEvent | Parameter: -FilterHashtable | Effect: Filters Windows event logs at the source by LogName and Event Id.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -MaxEvents parameter in Get-WinEvent.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-WinEvent | Parameter: -MaxEvents | Effect: Limits the maximum number of matching event records returned.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -State Listen parameter in Get-NetTCPConnection.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-NetTCPConnection | Parameter: -State Listen | Effect: Filters for open listening TCP ports.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -LocalPort parameter in Get-NetTCPConnection.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-NetTCPConnection | Parameter: -LocalPort | Effect: Narrows results to a specific local port number alongside its OwningProcess PID.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -Path parameter in Get-FileHash.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-FileHash | Parameter: -Path | Effect: Specifies the target file path to inspect.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the -Algorithm parameter in Get-FileHash.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-FileHash | Parameter: -Algorithm | Effect: Selects the cryptographic hash algorithm (such as SHA256) to compute the file digest.
+</IDEAL_RESPONSE>

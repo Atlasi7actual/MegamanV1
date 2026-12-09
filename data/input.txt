@@ -1,0 +1,1448 @@
+﻿<USER_PROMPT>
+What is the purpose of -t in ss?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | 1. Flag -t: Displays TCP sockets. | Outcome: Lists active and listening TCP sockets read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -u in ss?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | 1. Flag -u: Displays UDP sockets. | Outcome: Lists active and listening UDP sockets read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -l in ss?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | 1. Flag -l: Filters for listening ports only. | Outcome: Displays only open ports waiting for incoming connections read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -p in ss?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | 1. Flag -p: Displays the owning process name and PID. | Outcome: Maps each network socket to its owning process and PID read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in ss?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss | 1. Flag -n: Keeps IP addresses and ports numeric without DNS resolution. | Outcome: Outputs raw numeric IP addresses and port numbers read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of ss -tulpn?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss -tulpn | 1. Flag -t: Displays TCP sockets. | 2. Flag -u: Displays UDP sockets. | 3. Flag -l: Filters for listening ports. | 4. Flag -p: Shows the owning process and PID. | 5. Flag -n: Keeps IP addresses and ports numeric. | Outcome: Lists listening TCP and UDP sockets with numeric addresses and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -f in ps -fp <PID>?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | 1. Flag -f: Prints full-format process details including user, parent PID, start time, and command arguments. | Outcome: Displays extended process metadata read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -p in ps -fp <PID>?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | 1. Flag -p: Selects the exact target Process ID (PID) to inspect. | Outcome: Isolates process inspection to a single target PID read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in ps -fp <PID> mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps -fp | 1. Flag -f: Prints full-format process details including user, parent PID, and command arguments. | 2. Flag -p: Selects the exact target Process ID (PID). | Outcome: Displays full process metadata and parent PID for a single process read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -r in grep -rnIi?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -r: Searches directories and subdirectories recursively. | Outcome: Scans entire directory trees for matching text read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in grep -rnIi?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -n: Prints matching line numbers beside each hit. | Outcome: Identifies exact line numbers for every text match read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -I in grep -rnIi?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -I: Skips binary files so raw binary bytes do not flood output. | Outcome: Restricts pattern matching to readable text files read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -i in grep -rnIi?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -i: Performs case-insensitive pattern matching so Failed, FAILED, and failed all match. | Outcome: Catches every capitalization of the search term read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does -F do in awk?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: awk | 1. Flag -F: Sets the input field separator delimiter (such as -F ":" for /etc/passwd). | Outcome: Splits structured text lines into clean columns read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -F in awk?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: awk -F | 1. Flag -F: Defines the field delimiter character for each input record. | Outcome: Maps each delimited column cleanly to $1, $2, and subsequent fields read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does sed -n '1,20p' do?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sed -n '1,20p' | 1. Flag -n: Suppresses default printing of every line. | 2. Range 1,20p: Prints only lines 1 through 20. | Outcome: Displays lines 1 to 20 read-only without modifying the source file.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -nn in tcpdump -nn -r capture.pcap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump | 1. Flag -nn: Disables DNS hostname resolution and port-name lookups. | Outcome: Displays raw numeric IP addresses and port numbers read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -r in tcpdump -nn -r capture.pcap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump | 1. Flag -r: Reads packets offline from a saved capture file instead of a live interface. | Outcome: Inspects archived pcap traffic offline read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in tcpdump -nn -r capture.pcap mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump -nn -r capture.pcap | 1. Flag -nn: Disables DNS hostname and port-name resolution. | 2. Flag -r: Reads packets offline from an existing capture file. | Outcome: Analyzes a saved pcap file offline with numeric IPs and ports and zero DNS lookups.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does 2>/dev/null do at the end of a Linux command?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Operator: 2>/dev/null | 1. Descriptor 2 (stderr): Targets the standard error output stream. | 2. Target /dev/null: Discards error messages into the null device. | Outcome: Suppresses Permission denied noise while keeping standard output visible.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -a in netstat -ano on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | 1. Flag -a: Displays all active connections and listening ports. | Outcome: Lists every open and listening socket on the host read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in netstat -ano on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | 1. Flag -n: Displays IP addresses and port numbers in numeric form without DNS lookups. | Outcome: Outputs raw numeric socket endpoints read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -o in netstat -ano on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat | 1. Flag -o: Displays the owning Process ID (PID) for each connection or listening port. | Outcome: Maps every Windows socket to its owning PID read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do -FilterHashtable and -MaxEvents do in Get-WinEvent?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-WinEvent | 1. Parameter -FilterHashtable: Filters Windows event logs at the source by LogName and Event Id. | 2. Parameter -MaxEvents: Limits the maximum number of matching event records returned. | Outcome: Queries targeted Windows Event IDs read-only without overloading memory.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do -Path and -Algorithm do in Get-FileHash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-FileHash | 1. Parameter -Path: Specifies the target file path to inspect. | 2. Parameter -Algorithm: Selects the cryptographic hash algorithm (such as SHA256) to compute the file digest. | Outcome: Computes a cryptographic integrity digest of a file read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does /FI do in tasklist /FI "PID eq 4182"?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tasklist | 1. Flag /FI: Applies a filter condition (such as PID eq 4182) to running processes. | Outcome: Isolates matching Windows processes read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does whoami /priv show on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: whoami /priv | 1. Flag /priv: Lists all security privileges assigned to the current Windows access token. | Outcome: Shows whether each user privilege is Enabled or Disabled read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is TCP port 22 used for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 22 | 1. Service: Secure Shell (SSH). | 2. Function: Provides encrypted remote terminal administration, command execution, and secure file transfer (SFTP/SCP). | Outcome: Secures remote administrative sessions over TCP port 22.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What service uses TCP port 445?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 445 | 1. Service: Server Message Block (SMB). | 2. Function: Provides Windows file sharing, printer sharing, and administrative network shares over TCP/IP. | Outcome: Enables network file and resource sharing on TCP port 445.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the difference between HTTP 401 and HTTP 403?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Status Codes: HTTP 401 vs. HTTP 403 | 1. HTTP 401 Unauthorized: Valid authentication credentials are missing or invalid. | 2. HTTP 403 Forbidden: The server verified the client identity but denies permission to access the resource. | Outcome: Distinguishes failed identity authentication (401) from denied access permissions (403).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does exit code 127 mean in Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 127 (Bash) | 1. Condition: Command not found. | 2. Cause: The requested binary or script is misspelled or missing from the system PATH. | Outcome: Signals that the shell could not locate an executable matching the command.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why cannot a SHA-256 hash be decrypted?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Algorithm: SHA-256 | 1. Property: One-way cryptographic hash function. | 2. Mechanism: Produces a fixed 256-bit digest with no decryption key. | Outcome: Makes the transformation mathematically irreversible so original input cannot be decrypted.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do repeated HTTP 404 responses from one IP suggest?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Signal: Repeated HTTP 404 Not Found Responses | 1. Indicator: High volume of missing-path requests from a single source IP. | 2. Behavior: Matches automated directory enumeration, path guessing, or web vulnerability scanning. | Outcome: Flags active reconnaissance against web application paths.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the difference between Windows Event ID 4624 and 4625?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 4624 vs. 4625 (Windows Security Log) | 1. Event ID 4624: Records a successful Windows account logon after valid credentials are verified. | 2. Event ID 4625: Records a failed Windows account logon attempt caused by bad credentials, locked accounts, or brute-force attacks. | Outcome: Separates verified successful logons (4624) from failed logon attempts (4625).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does Windows Event ID 4624 indicate?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 4624 (Windows Security Log) | 1. Event: Successful account logon. | 2. Telemetry: Records the Logon Type, source IP address, and target username. | Outcome: Confirms a user or service account authenticated successfully to the Windows host.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does Windows Event ID 4625 indicate?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 4625 (Windows Security Log) | 1. Event: Failed account logon attempt. | 2. Telemetry: Records the failure reason, source IP address, and targeted account name. | Outcome: Provides primary telemetry for detecting password spraying and brute-force attacks.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does Windows Event ID 7045 indicate?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 7045 (Windows System Log) | 1. Event: New Windows service installed on the host. | 2. Telemetry: Records the service name, binary image path, and service start type. | Outcome: Alerts analysts to new service registration used for attacker persistence.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why do SOC analysts audit Windows Event ID 7045?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 7045 (Windows System Log) | 1. Audit Target: Newly created background services. | 2. Risk: Services execute with elevated SYSTEM or service-account privileges at startup. | Outcome: Detects unauthorized persistence mechanisms before or after reboot.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in grep -rnIi mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep -rnIi | 1. Flag -r: Searches directories and subdirectories recursively. | 2. Flag -n: Prints the exact matching line number beside each hit. | 3. Flag -I: Ignores binary files so raw binary bytes never flood output. | 4. Flag -i: Performs case-insensitive pattern matching. | Outcome: Executes a recursive, case-insensitive text search with line numbers while skipping binary files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do -State Listen and -LocalPort do in Get-NetTCPConnection?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-NetTCPConnection | 1. Parameter -State Listen: Filters strictly for open TCP sockets actively listening for incoming connections. | 2. Parameter -LocalPort: Isolates a specific local TCP port number and displays its OwningProcess PID. | Outcome: Identifies which OwningProcess PID is listening on a specific TCP port read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does -State Listen do in Get-NetTCPConnection?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-NetTCPConnection | 1. Parameter -State Listen: Filters TCP sockets by listening state only. | Outcome: Returns active listening TCP ports on the Windows host read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does -LocalPort do in Get-NetTCPConnection?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Cmdlet: Get-NetTCPConnection | 1. Parameter -LocalPort: Filters network connections by local TCP port number. | Outcome: Isolates socket activity and OwningProcess PID for a target port read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the -WhatIf parameter do in PowerShell?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Parameter: -WhatIf (PowerShell) | 1. Behavior: Simulates and previews the exact changes a cmdlet would execute. | 2. Safety: In cmdlets that support -WhatIf, makes zero changes to files, registry keys, processes, or system state. | Outcome: Validates command impact safely without modifying the system.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in ss -tulpn mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss -tulpn | 1. Flag -t: Displays TCP sockets. | 2. Flag -u: Displays UDP sockets. | 3. Flag -l: Filters for listening ports only. | 4. Flag -p: Shows the owning process name and PID. | 5. Flag -n: Keeps IP addresses and port numbers numeric without DNS resolution. | Outcome: Lists listening TCP and UDP sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in netstat -ano mean on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat -ano | 1. Flag -a: Displays all active TCP and UDP connections and listening ports. | 2. Flag -n: Displays IP addresses and port numbers in numeric form without DNS lookups. | 3. Flag -o: Displays the owning Process ID (PID) mapped to each socket. | Outcome: Lists all active and listening Windows sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the absolute difference between hashing and encryption?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Hashing vs. Encryption | 1. Hashing: One-way mathematical transformation producing a fixed-length digest with no decryption key. | 2. Encryption: Two-way reversible transformation that scrambles plaintext into ciphertext using a key for authorized decryption. | Outcome: Distinguishes irreversible integrity verification (hashing) from reversible confidentiality protection (encryption).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the absolute length of a SHA-256 hash digest?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Algorithm: SHA-256 | 1. Bit Length: Always 256 bits (32 bytes). | 2. Representation: Always 64 hexadecimal characters regardless of input size. | Outcome: Produces an immutable fixed-length digest for any file or message.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the absolute length of an IPv4 address?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Protocol: IPv4 | 1. Bit Length: Always 32 bits total. | 2. Structure: Divided into 4 octets (0 to 255 each) separated by dots. | Outcome: Defines every standard IPv4 host and network address in 32 bits.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the absolute length of an IPv6 address?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Protocol: IPv6 | 1. Bit Length: Always 128 bits total. | 2. Structure: Written as 8 groups of 4 hexadecimal digits separated by colons. | Outcome: Defines every standard IPv6 address in 128 bits.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the absolute length of a standard MAC address?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: MAC (Data Link, Layer 2) | 1. Bit Length: Always 48 bits (6 bytes). | 2. Representation: Written as 12 hexadecimal digits assigned to a network interface card. | Outcome: Uniquely identifies Layer 2 hardware interfaces on a local network segment.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 53 and UDP port 53?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: 53 (UDP and TCP) | 1. UDP Port 53: Handles standard fast Domain Name System (DNS) hostname queries. | 2. TCP Port 53: Handles DNS zone transfers and responses too large for a single UDP reply. | Outcome: Resolves domain names to IP addresses and synchronizes DNS records.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 443?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 443 | 1. Service: HTTPS (HTTP over TLS). | 2. Protection: Encrypts web traffic end-to-end using Transport Layer Security (TLS). | Outcome: Protects web communications against eavesdropping and tampering.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 3389?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 3389 | 1. Service: Remote Desktop Protocol (RDP). | 2. Function: Provides graphical remote desktop sessions to Windows hosts. | Outcome: Delivers interactive remote GUI access over TCP port 3389.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does Linux file descriptor 0, 1, and 2 always represent?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Linux Standard Streams | 1. Descriptor 0 (stdin): Standard input stream read by a command. | 2. Descriptor 1 (stdout): Standard normal output stream written by a command. | 3. Descriptor 2 (stderr): Standard error output stream written when errors occur. | Outcome: Separates input, normal output, and error diagnostics across every Linux process.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does exit code 0 always mean in Linux and Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 0 (Linux and Bash) | 1. Code 0: Command or script completed successfully with zero errors. | 2. Non-Zero Codes (1 to 255): Command encountered an error or abnormal termination. | Outcome: Provides an unambiguous binary success-or-failure signal for shell automation.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable UID of the root user on every Linux system?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Account: root (Linux) | 1. Identifier: Always holds User ID (UID) 0 and Group ID (GID) 0. | 2. Privilege: Bypasses standard kernel and filesystem permission checks. | Outcome: Grants unrestricted administrative control over the Linux host.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable function of the loopback address 127.0.0.1?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: 127.0.0.1 (IPv4) and ::1 (IPv6) | 1. Routing: Loops network packets internally back to the local host network stack. | 2. Isolation: Never transmits packets onto a physical network adapter. | Outcome: Enables local inter-process network communication without external exposure.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable difference between symmetric and asymmetric encryption?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Symmetric vs. Asymmetric Encryption | 1. Symmetric Encryption: Uses one shared secret key to both encrypt and decrypt data. | 2. Asymmetric Encryption: Uses a linked key pair with a public key to encrypt or verify and a private key to decrypt or sign. | Outcome: Separates single-key bulk encryption from public/private key exchange and signing.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable purpose of the CIA Triad in cybersecurity?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: CIA Triad | 1. Confidentiality: Prevents unauthorized disclosure of sensitive data. | 2. Integrity: Guarantees data has not been altered or tampered with. | 3. Availability: Ensures authorized users can access systems and data when needed. | Outcome: Establishes the three foundational security objectives for every system control.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable difference between authentication and authorization?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Authentication vs. Authorization | 1. Authentication (AuthN): Verifies who a user or system is. | 2. Authorization (AuthZ): Determines what resources and actions that verified identity can access. | Outcome: Enforces identity verification before granting resource permissions.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the Principle of Least Privilege require without exception?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Least Privilege | 1. Requirement: Every user, process, and service receives only the minimum permissions strictly required for its authorized task. | 2. Restriction: All unnecessary administrative or write privileges remain denied. | Outcome: Minimizes blast radius if an account or process is compromised.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable difference between TCP and UDP?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Protocol: TCP vs. UDP (Transport Layer 4) | 1. TCP: Connection-oriented protocol guaranteeing ordered, reliable delivery via handshakes, sequence numbers, and acknowledgments. | 2. UDP: Connectionless protocol sending datagrams immediately with zero handshake, zero ordering, and zero retransmission. | Outcome: Trades reliability guarantees (TCP) against low-latency transmission (UDP).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chmod 600 enforce on a Linux file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 600 | 1. Owner Permission (6): Grants read and write access to the file owner only. | 2. Group and Other Permissions (00): Denies all read, write, and execute access to everyone else. | Outcome: Locks sensitive files such as SSH private keys to owner-only access.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable meaning of HTTP status code 200?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Status Code: HTTP 200 OK | 1. Meaning: The web server received, understood, and successfully fulfilled the client request. | Outcome: Confirms normal successful HTTP transaction completion.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable meaning of HTTP status code 500?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Status Code: HTTP 500 Internal Server Error | 1. Meaning: An unhandled error occurred inside the server application while processing a valid client request. | Outcome: Pinpoints a server-side execution failure rather than a client syntax error.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before any TCP data payload can be transmitted?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: TCP Three-Way Handshake | 1. Client sends SYN packet with initial sequence number. | 2. Server replies with SYN-ACK packet acknowledging client sequence. | 3. Client sends ACK packet to complete the handshake. | Outcome: Establishes a synchronized TCP connection before payload bytes flow.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a browser can connect to a domain name like example.com?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: DNS Resolution | 1. Client queries DNS to translate the human-readable domain name into a routable IP address. | 2. Client opens a TCP or TLS socket to that resolved IP address. | Outcome: Maps the domain name to a network endpoint before socket connection begins.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before an HTTPS session exchanges encrypted HTTP data?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: TCP Handshake and TLS Handshake | 1. TCP three-way handshake establishes the transport socket on port 443. | 2. TLS handshake verifies the server certificate and negotiates symmetric session keys. | Outcome: Secures and authenticates the channel before encrypted HTTP traffic transmits.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a host on an Ethernet LAN can send an IP packet to another local IP?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: ARP Resolution (IPv4) | 1. Sender checks its ARP cache or broadcasts an ARP Request for the target IPv4 address. | 2. Target host replies with its Layer 2 MAC address. | Outcome: Resolves the destination MAC address required to frame the Ethernet packet.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before authorization rules can evaluate a user's access?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Authentication | 1. System authenticates and verifies the user identity credentials first. | 2. Authorization engine evaluates roles and permissions against that verified identity. | Outcome: Prevents access control decisions from running on unverified identities.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before an SSH private key file can be used on Linux without error?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Strict Key File Permissions | 1. Private key file permissions deny all group and other access, such as chmod 600 or chmod 400. | 2. SSH client loads the private key for public-key authentication. | Outcome: Prevents the SSH client from rejecting the key due to overly open permissions.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a Linux process can bind to a privileged port below 1024?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Root or CAP_NET_BIND_SERVICE Privilege | 1. Process holds UID 0 (root) or the CAP_NET_BIND_SERVICE Linux capability. | 2. Kernel binds the socket to TCP or UDP ports 1 through 1023. | Outcome: Enforces administrative authorization before binding well-known system ports.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a DHCP client receives an IPv4 lease?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: DHCP DORA Sequence | 1. Client broadcasts DHCP Discover. | 2. Server responds with DHCP Offer. | 3. Client broadcasts DHCP Request. | 4. Server sends DHCP Acknowledge (ACK). | Outcome: Completes the four-step lease negotiation before the client configures its IPv4 address.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before incident responders contain or wipe a compromised host?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Evidence Preservation and Triage | 1. Analysts capture volatile memory, active network sockets, running processes, and critical event logs. | 2. Responders execute host isolation or remediation after volatile data is saved. | Outcome: Preserves fragile forensic evidence before containment alters host state.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a firewall rule is modified in production?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Configuration Backup and Scope Verification | 1. Operators export a verified backup of the active ruleset and confirm out-of-band management access. | 2. Operators apply the updated firewall rule changes. | Outcome: Guarantees instant rollback and prevents accidental administrative lockout.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before an IP packet can cross from a private LAN (192.168.x.x) onto the public internet?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Network Address Translation (NAT) | 1. Edge router translates the non-routable RFC 1918 private source IP into a routable public IP address. | 2. Edge router forwards the packet onto public internet interfaces. | Outcome: Enables return routing for private LAN hosts communicating over the public internet.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a digital signature can be verified as authentic?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Trusted Signer Public Key and Hash Computation | 1. Verifier obtains the authentic public key of the signer and hashes the received message. | 2. Verifier runs the signature algorithm's verify operation using the public key, the signature, and the computed hash. | Outcome: Proves both message integrity and signer authenticity mathematically.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a Linux filesystem can be read or written by users?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Filesystem Mount | 1. Block device partition is formatted with a valid filesystem type. | 2. Partition is mounted onto an existing directory mount point in the Linux directory tree. | Outcome: Attaches the storage filesystem into the active Linux namespace for file operations.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a Python virtual environment isolates packages from global Python?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Environment Creation | 1. Create the virtual environment with python -m venv, which builds an isolated folder with its own python and site-packages. | 2. Activate the environment or call its own python directly so pip installs land inside that folder. | Outcome: Isolates project dependencies from global system packages before pip install runs.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a Windows scheduled task or service can execute a binary at boot?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Binary Placement and Service or Task Registration | 1. Target executable exists at the specified disk path. | 2. Binary is registered in the Windows Service Control Manager (Event 7045) or Task Scheduler. | Outcome: Configures persistent startup execution prior to system boot.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before an asymmetric TLS certificate is trusted by a client?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Certificate Chain and Validity Verification | 1. Client verifies the certificate is within its valid date window and matches the requested hostname. | 2. Client verifies the signature chain traces back to a trusted root Certificate Authority (CA). | Outcome: Establishes cryptographic trust before exchanging encrypted session keys.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before tcpdump can capture live packets on a Linux network interface?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Packet Capture Capability or Root Privilege | 1. User or binary holds UID 0 (root) or CAP_NET_RAW and CAP_NET_ADMIN Linux capabilities. | 2. Kernel opens a raw packet capture socket on the target interface. | Outcome: Grants low-level interface access required for live packet sniffing.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What MUST happen first before a LoRA adapter can be merged into a standalone base model?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Prerequisite: Matching Base Architecture and Completed Checkpoint | 1. Saved LoRA adapter weights (lora_A and lora_B) match the exact base model layer dimensions. | 2. Adapter checkpoint is loaded onto the matching base model before merging weights. | Outcome: Produces a clean standalone model folder without tensor dimension mismatches.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the pwd command print in Linux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: pwd | 1. Function: Prints the absolute path of the current working directory. | Outcome: Shows exactly where the shell is located in the directory tree read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+How does the cd command work in a Linux shell?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: cd | 1. Function: Changes the shell's current working directory to the target path. | 2. Shortcuts: cd or cd ~ returns to the home directory, cd .. moves up one level, and cd - returns to the previous directory. | Outcome: Moves the shell to a new directory without modifying any files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -l in ls?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ls | 1. Flag -l: Uses the long listing format showing permissions, link count, owner, group, size, modification time, and name. | Outcome: Displays detailed file metadata for each entry read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -a in ls?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ls | 1. Flag -a: Includes hidden entries whose names begin with a dot, plus the . and .. directory entries. | Outcome: Reveals hidden files such as .bashrc and .ssh read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -h in ls -lh?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ls | 1. Flag -h: Used with -l, prints file sizes in human-readable units such as K, M, and G. | Outcome: Makes file sizes easier to read without changing any files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in ls -la mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ls -la | 1. Flag -l: Uses the long listing format with permissions, owner, group, size, and modification time. | 2. Flag -a: Includes hidden dot files and the . and .. entries. | Outcome: Lists every entry in a directory, including hidden files, with full metadata read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What happens when you run mkdir with a new directory name?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: mkdir | 1. Function: Creates a new directory at the given path. | 2. Failure: Errors if the directory already exists or a parent directory is missing. | Outcome: Modifies the filesystem by adding one new empty directory.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -p in mkdir -p?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: mkdir | 1. Flag -p: Creates any missing parent directories along the path and does not error if the target directory already exists. | Outcome: Modifies the filesystem by building a full nested directory path in one step.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What happens when sudo is placed in front of a Linux command?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sudo | 1. Function: Runs the following command as another user, which is root (UID 0) by default. | 2. Control: Requires a matching rule in /etc/sudoers and normally prompts for the invoking user's own password. | Outcome: Grants elevated root privileges for that single command and records the action in the system log.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -l in sudo -l?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sudo | 1. Flag -l: Lists the commands the current user is allowed to run through sudo on this host. | Outcome: Reveals the user's sudo privileges without executing any of them read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the id command show in Linux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: id | 1. Function: Prints the current user's UID, primary GID, and every supplementary group membership. | Outcome: Confirms the account identity and group-based privileges read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the whois command return?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: whois | 1. Domain Lookup: Queries WHOIS registry servers for domain registration records such as registrar, creation and expiry dates, and name servers. | 2. IP Lookup: Returns the organization and network block allocated by the regional internet registry. | Outcome: Identifies who registered or owns a domain or IP address read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of a in ps aux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | 1. Option a: Includes processes belonging to all users, not just the current user. | Outcome: Widens the process listing beyond the current account read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of u in ps aux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | 1. Option u: Uses the user-oriented format with USER, PID, %CPU, %MEM, START, and COMMAND columns. | Outcome: Shows process owner and resource usage read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of x in ps aux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps | 1. Option x: Includes processes that have no controlling terminal, such as daemons and background services. | Outcome: Exposes background processes that a terminal-only listing would hide read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the options in ps aux mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps aux | 1. Option a: Includes processes of all users. | 2. Option u: Uses the user-oriented format with USER, %CPU, %MEM, and START columns. | 3. Option x: Includes processes without a controlling terminal. | Outcome: Lists every running process on the host with owner and resource usage read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does -perm -4000 match in find?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: find | 1. Test -perm -4000: Matches files that have at least the setuid bit set, regardless of their other permission bits. | Outcome: Isolates SUID files that run with their owner's privileges read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the parts of find / -perm -4000 -type f 2>/dev/null mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: find / -perm -4000 -type f 2>/dev/null | 1. Path /: Starts the search at the filesystem root. | 2. Test -perm -4000: Matches files with the setuid bit set. | 3. Test -type f: Restricts results to regular files. | 4. Operator 2>/dev/null: Discards permission denied errors. | Outcome: Lists every SUID binary on the host, a key privilege escalation audit, read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does -mtime -1 match in find?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: find | 1. Test -mtime -1: Matches files whose content was modified less than 24 hours ago. | Outcome: Surfaces recently changed files during incident triage read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the difference between -name and -iname in find?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: find | 1. Test -name: Matches file names against a glob pattern such as "*.log" with case-sensitive matching. | 2. Test -iname: Matches the same glob pattern case-insensitively. | Outcome: Locates files by name with or without case sensitivity read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does lsof -i :22 show?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: lsof -i :22 | 1. Flag -i: Selects open network sockets instead of regular files. | 2. Filter :22: Restricts results to sockets using port 22. | Outcome: Shows the command name, PID, and user owning each socket on port 22 read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -u in journalctl -u ssh?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: journalctl | 1. Flag -u: Filters journal entries to a single systemd unit, such as ssh on Debian and Ubuntu or sshd on RHEL. | Outcome: Isolates log messages for one service read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of --since in journalctl?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: journalctl | 1. Flag --since: Shows only entries logged at or after the given time, such as "1 hour ago" or "2026-12-01 08:00". | Outcome: Narrows log review to a specific time window read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -f in journalctl -f?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: journalctl | 1. Flag -f: Follows the journal and prints new entries as they are written. | Outcome: Streams live log activity read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the last command show in Linux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: last | 1. Source: Reads the /var/log/wtmp login record file. | 2. Output: Lists recent logins, logouts, and reboots with user, terminal, source host, and time. | Outcome: Reconstructs who logged in to the host and when read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does sha256sum do to a file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sha256sum | 1. Function: Computes the SHA-256 digest of a file and prints it as 64 hexadecimal characters followed by the file name. | 2. Flag -c: Verifies files against a previously saved checksum list. | Outcome: Produces an integrity fingerprint without altering the file read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -d in cut?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: cut | 1. Flag -d: Sets the single-character field delimiter, such as "," or ":", replacing the default tab. | Outcome: Splits each line into fields at the chosen delimiter read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -f in cut?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: cut | 1. Flag -f: Selects which numbered fields to print, such as -f 1 or -f 1,3. | Outcome: Extracts only the requested columns from each line read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does cut -d ":" -f 1 /etc/passwd print?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: cut -d ":" -f 1 /etc/passwd | 1. Flag -d ":": Splits each line at colons. | 2. Flag -f 1: Selects the first field. | Outcome: Prints every local username from /etc/passwd read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the pipeline sort | uniq -c | sort -nr do to a list of IP addresses?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Pipeline: sort | uniq -c | sort -nr | 1. Stage sort: Groups identical lines next to each other. | 2. Stage uniq -c: Collapses adjacent duplicates and prefixes each line with its count. | 3. Stage sort -nr: Sorts by that count numerically in reverse order. | Outcome: Ranks IP addresses from most to least frequent read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why does uniq need sorted input?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: uniq | 1. Behavior: Only collapses duplicate lines that are directly adjacent. | 2. Requirement: Unsorted input leaves repeated values split into separate groups. | Outcome: Running sort first guarantees accurate uniq counts.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in head -n 10?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: head | 1. Flag -n 10: Prints only the first 10 lines of the input. | Outcome: Previews the start of a file read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in tail -n 10?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tail | 1. Flag -n 10: Prints only the last 10 lines of the input. | Outcome: Shows the most recent entries at the end of a log file read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -f in tail -f?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tail | 1. Flag -f: Keeps the file open and prints new lines as they are appended. | Outcome: Monitors a growing log file live read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does wc -l count?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: wc | 1. Flag -l: Counts newline characters, which equals the number of complete lines in the input. | Outcome: Returns a line count, such as the number of grep matches when piped after grep, read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -v in grep?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -v: Inverts the match and prints only lines that do not contain the pattern. | Outcome: Filters out known-good noise such as "200 OK" lines read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -o in grep?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -o: Prints only the matched part of each line, with each match on its own line. | Outcome: Extracts exact values such as IP addresses from raw logs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -c in grep?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep | 1. Flag -c: Prints the number of matching lines instead of the lines themselves. | Outcome: Counts how many lines contain the pattern read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does tr "A-Z" "a-z" do?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tr "A-Z" "a-z" | 1. Set "A-Z": Selects every uppercase ASCII letter. | 2. Set "a-z": Replaces each one with its lowercase equivalent. | Outcome: Normalizes text from standard input to lowercase without modifying the source file.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -l in crontab -l?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: crontab | 1. Flag -l: Prints the current user's scheduled cron jobs to the terminal without opening an editor. | Outcome: Audits scheduled persistence entries read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the options in systemctl list-units --type=service --state=running mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: systemctl list-units --type=service --state=running | 1. Option --type=service: Restricts output to service units. | 2. Option --state=running: Shows only units that are currently running. | Outcome: Lists every active running service on the host read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does systemctl status ssh show?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: systemctl status | 1. State: Shows whether the unit is loaded, enabled, and active. | 2. Details: Shows the main PID and the most recent journal lines for the unit. | Outcome: Summarizes the health of one service read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does ip a show in Linux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ip a | 1. Function: Short form of ip address show, listing every network interface. | 2. Details: Shows each interface's state, MAC address, and assigned IPv4 and IPv6 addresses. | Outcome: Maps host interfaces to their IP addresses read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does ip route show in Linux?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ip route | 1. Function: Prints the kernel routing table. | 2. Details: The default entry shows the default gateway and the interface used for traffic leaving the local network. | Outcome: Reveals how the host routes outbound packets read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -I in curl?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: curl | 1. Flag -I: Sends an HTTP HEAD request and prints only the response headers. | Outcome: Reveals status code, server banner, and header metadata without downloading the page body.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -L in curl?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: curl | 1. Flag -L: Follows HTTP redirects such as 301 and 302 to the final location. | Outcome: Retrieves the final destination instead of stopping at the redirect response.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of +short in dig?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: dig | 1. Option +short: Prints only the answer data, such as resolved IP addresses, without the header, question, and statistics sections. | Outcome: Returns a terse DNS answer suitable for scripts read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does dig MX return for a domain?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: dig MX | 1. Record Type MX: Queries mail exchanger records. | 2. Output: Each answer lists a preference number and a mail server hostname, where the lower number is preferred. | Outcome: Identifies which servers receive email for the domain read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -sn in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag -sn: Performs host discovery only and skips the port scan. | Outcome: Identifies which hosts on an authorized subnet are up without probing their ports.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -sV in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag -sV: Probes open ports to detect the running service name and version. | Outcome: Fingerprints exposed services on an authorized target.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -sS in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag -sS: Performs a TCP SYN scan that sends SYN packets and never completes the three-way handshake. | 2. Requirement: Needs root or raw-socket privileges and is the default scan type when run with them. | Outcome: Detects open TCP ports on an authorized target with half-open connections.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -n in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag -n: Disables reverse DNS resolution of scanned addresses. | Outcome: Speeds up the scan and avoids sending DNS lookups for each target.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of --open in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag --open: Shows only ports in an open or possibly open state in the output. | Outcome: Removes closed and filtered ports from the scan report.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of --top-ports 100 in nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: nmap | 1. Flag --top-ports 100: Scans only the 100 most commonly open ports listed in nmap's port frequency data. | Outcome: Shortens an authorized scan while covering the most likely services.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chmod +x do to a script?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod +x | 1. Mode +x: Adds execute permission for owner, group, and others, except bits masked by the umask. | Outcome: Modifies file permissions so the script can be run directly as ./script.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chmod 755 set on a file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 755 | 1. Owner Permission (7): Grants read, write, and execute. | 2. Group and Other Permissions (55): Grant read and execute only. | Outcome: Modifies permissions to rwxr-xr-x, the standard mode for shared programs and directories.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chmod 644 set on a file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 644 | 1. Owner Permission (6): Grants read and write. | 2. Group and Other Permissions (44): Grant read only. | Outcome: Modifies permissions to rw-r--r--, the standard mode for ordinary readable files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why is chmod 777 dangerous on sensitive files?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 777 | 1. Permission Grant: Gives read, write, and execute to the owner, group, and every other user. | 2. Risk: Any local account or compromised service can alter or replace the file. | Outcome: Violates least privilege and must never be applied to keys, configs, or scripts run by privileged accounts.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chown alice:analysts report.txt do?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chown alice:analysts | 1. Owner alice: Sets the file's user owner. | 2. Group analysts: Sets the file's group owner. | 3. Requirement: Changing the owner requires root privileges. | Outcome: Modifies file ownership metadata without changing file contents.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chattr +i do to a Linux file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chattr +i | 1. Attribute +i: Sets the immutable attribute so the file cannot be modified, deleted, renamed, or hard-linked, even by root. | 2. Requirement: Setting or clearing the attribute requires root or the CAP_LINUX_IMMUTABLE capability. | Outcome: Modifies file attributes to lock a file until chattr -i removes the flag.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chattr -i do?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chattr -i | 1. Attribute -i: Clears the immutable attribute from a file. | 2. Requirement: Requires root or the CAP_LINUX_IMMUTABLE capability. | Outcome: Modifies file attributes so normal permission rules apply again.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does chattr +a do to a log file?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chattr +a | 1. Attribute +a: Sets append-only mode so data can be added but existing content cannot be overwritten, truncated, or deleted. | 2. Requirement: Requires root or the CAP_LINUX_IMMUTABLE capability. | Outcome: Modifies file attributes to protect log history from tampering.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does lsattr show?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: lsattr | 1. Function: Lists extended filesystem attributes for files, where i marks immutable and a marks append-only. | Outcome: Reveals locked files that chmod alone cannot explain read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why can root fail to delete a file marked with chattr +i?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Attribute: Immutable (i) | 1. Rule: The kernel blocks modify, delete, rename, and link operations on immutable files for every user, including root. | 2. Fix: The attribute must first be removed with chattr -i. | Outcome: Explains Operation not permitted errors when root deletes an immutable file.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does kill 4182 send to a process?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: kill | 1. Default Signal: Sends SIGTERM (15) to PID 4182. | 2. Behavior: The process can catch SIGTERM to clean up before exiting. | Outcome: Requests a graceful shutdown of the target process.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the purpose of -9 in kill -9?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: kill | 1. Flag -9: Sends SIGKILL, which cannot be caught, blocked, or ignored. | 2. Effect: The kernel terminates the process immediately with no cleanup. | Outcome: Force-stops a process that ignores SIGTERM.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Does -n mean the same thing in ss, grep, sed, and sort?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Flag Comparison: -n | 1. ss, netstat, and nmap: Keeps addresses numeric without DNS resolution. | 2. grep: Prints matching line numbers. | 3. sed: Suppresses automatic printing of every line. | 4. sort: Sorts by numeric value. | Outcome: The meaning of -n depends entirely on the command it belongs to.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the difference between -n and -nn in tcpdump?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump | 1. Flag -n: Disables hostname resolution so IP addresses stay numeric. | 2. Flag -nn: Also disables port-name lookups so ports stay numeric. | Outcome: -nn shows both raw IP addresses and raw port numbers read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Does -r mean the same thing in grep, tcpdump, sort, and rm?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Flag Comparison: -r | 1. grep: Searches directories recursively. | 2. tcpdump: Reads packets from a saved capture file. | 3. sort: Reverses the sort order. | 4. rm: Deletes directories and their contents recursively and is destructive. | Outcome: The meaning of -r depends entirely on the command it belongs to.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Does -p mean the same thing in ss, ps, mkdir, and nmap?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Flag Comparison: -p | 1. ss: Shows the owning process and PID of each socket. | 2. ps: Selects processes by PID. | 3. mkdir: Creates missing parent directories. | 4. nmap: Specifies which ports to scan. | Outcome: The meaning of -p depends entirely on the command it belongs to.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of PID 1 on a Linux system?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Constant: PID 1 (Linux) | 1. Identity: The first user-space process started by the kernel, which is init and is systemd on most modern distributions. | 2. Role: Starts system services and adopts orphaned processes. | Outcome: The host cannot keep running if PID 1 exits, so the kernel panics.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable number and behavior of SIGKILL?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Signal: SIGKILL (9) | 1. Number: Always signal 9 on Linux. | 2. Behavior: Cannot be caught, blocked, or ignored by the process. | Outcome: Terminates the process immediately without cleanup.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable number and behavior of SIGTERM?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Signal: SIGTERM (15) | 1. Number: Always signal 15 on Linux and the default signal sent by kill. | 2. Behavior: The process can catch it to save state and exit cleanly. | Outcome: Requests a graceful process shutdown.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable number of SIGINT and what sends it?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Signal: SIGINT (2) | 1. Number: Always signal 2 on Linux. | 2. Source: Sent to the foreground process when the user presses Ctrl-C. | Outcome: Interrupts a running command from the terminal.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does exit code 126 mean in Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 126 (Bash) | 1. Condition: The command was found but could not be executed. | 2. Cause: Missing execute permission or a file that is not a valid executable. | Outcome: Distinguishes a permission problem (126) from a missing command (127).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does exit code 130 mean in Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 130 (Bash) | 1. Rule: Exit codes above 128 mean termination by signal number (code minus 128). | 2. Condition: 130 equals 128 + 2, so the command was stopped by SIGINT, usually Ctrl-C. | Outcome: Signals that the user interrupted the command.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does exit code 137 mean in Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 137 (Bash) | 1. Rule: Exit codes above 128 mean termination by signal number (code minus 128). | 2. Condition: 137 equals 128 + 9, so the process was killed by SIGKILL, often by kill -9 or the out-of-memory killer. | Outcome: Signals a forced termination the process could not handle.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable permission mode of /tmp on standard Linux systems?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Constant: /tmp mode 1777 | 1. Permissions (777): Every user can read, write, and enter the directory. | 2. Sticky Bit (1): Only a file's owner, the directory owner, or root can delete or rename that file. | Outcome: Lets all users share /tmp without deleting each other's files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does the leading 4 mean in chmod 4755?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 4755 | 1. Special Bit (4): Sets setuid so the program runs with the file owner's privileges. | 2. Base Mode (755): Owner rwx, group and others r-x. | Outcome: Modifies permissions so a root-owned program runs as root for any user, which makes it a privilege escalation audit target.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the special permission digits 4, 2, and 1 mean in a four-digit chmod mode?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Constant: Special Permission Bits | 1. Digit 4 (setuid): Runs a program with the file owner's privileges. | 2. Digit 2 (setgid): Runs a program with the file group's privileges, or makes new files in a directory inherit its group. | 3. Digit 1 (sticky): Restricts deletion in a directory to file owners. | Outcome: Defines the leading digit of modes such as 4755, 2755, and 1777.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What are the immutable fields of a line in /etc/passwd?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+File: /etc/passwd | 1. Structure: Seven colon-separated fields. | 2. Fields: username, password placeholder (x), UID, GID, comment (GECOS), home directory, and login shell. | Outcome: Defines every local account while password hashes live separately in /etc/shadow.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why are password hashes stored in /etc/shadow instead of /etc/passwd?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+File: /etc/shadow | 1. Access: /etc/passwd is world-readable, but /etc/shadow is not readable by ordinary users. | 2. Contents: Stores password hashes and password aging settings. | Outcome: Keeps password hashes away from unprivileged users who could crack them offline.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 21?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 21 | 1. Service: File Transfer Protocol (FTP) control channel. | 2. Risk: Sends credentials and commands in cleartext and may allow anonymous login. | Outcome: Flags an unencrypted file transfer service on TCP port 21.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 23?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 23 | 1. Service: Telnet remote terminal access. | 2. Risk: Sends usernames, passwords, and session data in cleartext. | Outcome: Flags an insecure remote login service that SSH on TCP 22 should replace.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 25?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 25 | 1. Service: Simple Mail Transfer Protocol (SMTP). | 2. Function: Relays email between mail servers. | Outcome: Carries server-to-server email delivery on TCP port 25.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 80?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 80 | 1. Service: Hypertext Transfer Protocol (HTTP). | 2. Risk: Transfers web traffic in cleartext without TLS. | Outcome: Serves unencrypted web traffic on TCP port 80.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of port 88?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: 88 (TCP and UDP) | 1. Service: Kerberos authentication. | 2. Function: Issues tickets that clients use to authenticate, most commonly to Active Directory domain controllers. | Outcome: Identifies a Kerberos key distribution center on port 88.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 110 and TCP port 143?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 110 and TCP 143 | 1. TCP 110: Post Office Protocol version 3 (POP3) mail retrieval. | 2. TCP 143: Internet Message Access Protocol (IMAP) mail retrieval. | Outcome: Identifies cleartext mailbox access services, whose TLS versions use ports 995 and 993.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable difference between TCP port 389 and TCP port 636?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 389 vs. TCP 636 | 1. TCP 389: Lightweight Directory Access Protocol (LDAP), unencrypted unless upgraded with StartTLS. | 2. TCP 636: LDAP over TLS (LDAPS). | Outcome: Separates plain LDAP directory queries (389) from TLS-encrypted LDAPS (636).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable role of TCP port 3306?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 3306 | 1. Service: MySQL and MariaDB database server. | 2. Risk: Database ports should not be exposed to untrusted networks. | Outcome: Identifies a MySQL-compatible database listener on TCP port 3306.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is TCP port 8080 commonly used for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 8080 | 1. Service: Alternate HTTP port, registered as http-alt. | 2. Usage: Common for web proxies, development servers, and application servers. | Outcome: Usually indicates a secondary web service, not a guaranteed one.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What are the immutable IANA port number ranges?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Constant: IANA Port Ranges | 1. Well-Known: 0 to 1023. | 2. Registered: 1024 to 49151. | 3. Dynamic or Private: 49152 to 65535. | Outcome: Defines port categories, although Linux uses its own default ephemeral range of 32768 to 60999.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does it mean when a service listens on 0.0.0.0?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: 0.0.0.0 (bind address) | 1. Meaning: The service accepts connections on every IPv4 interface of the host. | 2. Exposure: Remote hosts can reach it unless a firewall blocks the port. | Outcome: Marks a network-exposed listener, unlike one bound only to 127.0.0.1.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Can a remote host connect to a service bound only to 127.0.0.1?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: 127.0.0.1 (bind address) | 1. Meaning: The service accepts connections only through the loopback interface. | 2. Exposure: Remote hosts cannot connect to it directly. | Outcome: Marks a local-only listener reachable solely from the same host.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What are the immutable meanings of ICMP type 8 and ICMP type 0?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Protocol: ICMP | 1. Type 8: Echo Request, sent by ping. | 2. Type 0: Echo Reply, returned by the target host. | Outcome: Defines the request and reply pair behind every ping.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable meaning of HTTP status code 404?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Status Code: HTTP 404 Not Found | 1. Meaning: The server could not find the requested resource path. | Outcome: Indicates a missing page, and large bursts from one IP suggest path enumeration.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain each flag in 'ss -tulpn'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss -tulpn | 1. Flag -t: Displays TCP sockets. | 2. Flag -u: Displays UDP sockets. | 3. Flag -l: Filters for listening ports only. | 4. Flag -p: Shows the owning process name and PID. | 5. Flag -n: Keeps IP addresses and port numbers numeric without DNS resolution. | Outcome: Lists listening TCP and UDP sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Break down the flags in 'ps -fp 4182'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ps -fp | 1. Flag -f: Prints full-format process details including user, parent PID, and command arguments. | 2. Flag -p: Selects the exact target Process ID (PID). | Outcome: Displays full process metadata and parent PID for a single process read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain each flag in 'grep -rnIi'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep -rnIi | 1. Flag -r: Searches directories and subdirectories recursively. | 2. Flag -n: Prints the exact matching line number beside each hit. | 3. Flag -I: Ignores binary files so raw binary bytes never flood output. | 4. Flag -i: Performs case-insensitive pattern matching. | Outcome: Executes a recursive, case-insensitive text search with line numbers while skipping binary files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+In 'awk', what is '-F' used for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: awk | 1. Flag -F: Sets the input field separator delimiter (such as -F ":" for /etc/passwd). | Outcome: Splits structured text lines into clean columns read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain what 'sed -n "1,20p"' prints.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sed -n '1,20p' | 1. Flag -n: Suppresses default printing of every line. | 2. Range 1,20p: Prints only lines 1 through 20. | Outcome: Displays lines 1 to 20 read-only without modifying the source file.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain each flag in 'tcpdump -nn -r capture.pcap'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump -nn -r capture.pcap | 1. Flag -nn: Disables DNS hostname and port-name resolution. | 2. Flag -r: Reads packets offline from an existing capture file. | Outcome: Analyzes a saved pcap file offline with numeric IPs and ports and zero DNS lookups.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why do people append '2>/dev/null' to Linux commands?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Operator: 2>/dev/null | 1. Descriptor 2 (stderr): Targets the standard error output stream. | 2. Target /dev/null: Discards error messages into the null device. | Outcome: Suppresses Permission denied noise while keeping standard output visible.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain each flag in 'netstat -ano' on Windows.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat -ano | 1. Flag -a: Displays all active TCP and UDP connections and listening ports. | 2. Flag -n: Displays IP addresses and port numbers in numeric form without DNS lookups. | 3. Flag -o: Displays the owning Process ID (PID) mapped to each socket. | Outcome: Lists all active and listening Windows sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Which service runs on 'TCP 22'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 22 | 1. Service: Secure Shell (SSH). | 2. Function: Provides encrypted remote terminal administration, command execution, and secure file transfer (SFTP/SCP). | Outcome: Secures remote administrative sessions over TCP port 22.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Which protocol listens on 'TCP 445'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 445 | 1. Service: Server Message Block (SMB). | 2. Function: Provides Windows file sharing, printer sharing, and administrative network shares over TCP/IP. | Outcome: Enables network file and resource sharing on TCP port 445.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Which service runs on 'TCP 443'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: TCP 443 | 1. Service: HTTPS (HTTP over TLS). | 2. Protection: Encrypts web traffic end-to-end using Transport Layer Security (TLS). | Outcome: Protects web communications against eavesdropping and tampering.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Why does DNS use both 'UDP 53' and 'TCP 53'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Port: 53 (UDP and TCP) | 1. UDP Port 53: Handles standard fast Domain Name System (DNS) hostname queries. | 2. TCP Port 53: Handles DNS zone transfers and responses too large for a single UDP reply. | Outcome: Resolves domain names to IP addresses and synchronizes DNS records.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+How does 'HTTP 401' differ from 'HTTP 403'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Status Codes: HTTP 401 vs. HTTP 403 | 1. HTTP 401 Unauthorized: Valid authentication credentials are missing or invalid. | 2. HTTP 403 Forbidden: The server verified the client identity but denies permission to access the resource. | Outcome: Distinguishes failed identity authentication (401) from denied access permissions (403).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+A Bash script returns '127'. What went wrong?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 127 (Bash) | 1. Condition: Command not found. | 2. Cause: The requested binary or script is misspelled or missing from the system PATH. | Outcome: Signals that the shell could not locate an executable matching the command.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does an exit status of '0' tell you in Bash?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Exit Code: 0 (Linux and Bash) | 1. Code 0: Command or script completed successfully with zero errors. | 2. Non-Zero Codes (1 to 255): Command encountered an error or abnormal termination. | Outcome: Provides an unambiguous binary success-or-failure signal for shell automation.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Is it possible to reverse a 'SHA-256' digest back into its input?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Algorithm: SHA-256 | 1. Property: One-way cryptographic hash function. | 2. Mechanism: Produces a fixed 256-bit digest with no decryption key. | Outcome: Makes the transformation mathematically irreversible so original input cannot be decrypted.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Name the Linux streams behind descriptors '0', '1', and '2'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Concept: Linux Standard Streams | 1. Descriptor 0 (stdin): Standard input stream read by a command. | 2. Descriptor 1 (stdout): Standard normal output stream written by a command. | 3. Descriptor 2 (stderr): Standard error output stream written when errors occur. | Outcome: Separates input, normal output, and error diagnostics across every Linux process.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Which UID does the 'root' account always have?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Account: root (Linux) | 1. Identifier: Always holds User ID (UID) 0 and Group ID (GID) 0. | 2. Privilege: Bypasses standard kernel and filesystem permission checks. | Outcome: Grants unrestricted administrative control over the Linux host.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is '127.0.0.1' used for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: 127.0.0.1 (IPv4) and ::1 (IPv6) | 1. Routing: Loops network packets internally back to the local host network stack. | 2. Isolation: Never transmits packets onto a physical network adapter. | Outcome: Enables local inter-process network communication without external exposure.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Who can access a file after 'chmod 600'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: chmod 600 | 1. Owner Permission (6): Grants read and write access to the file owner only. | 2. Group and Other Permissions (00): Denies all read, write, and execute access to everyone else. | Outcome: Locks sensitive files such as SSH private keys to owner-only access.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+How do Windows events '4624' and '4625' differ?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 4624 vs. 4625 (Windows Security Log) | 1. Event ID 4624: Records a successful Windows account logon after valid credentials are verified. | 2. Event ID 4625: Records a failed Windows account logon attempt caused by bad credentials, locked accounts, or brute-force attacks. | Outcome: Separates verified successful logons (4624) from failed logon attempts (4625).
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is logged when Windows records event '7045'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Event ID: 7045 (Windows System Log) | 1. Event: New Windows service installed on the host. | 2. Telemetry: Records the service name, binary image path, and service start type. | Outcome: Alerts analysts to new service registration used for attacker persistence.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+Explain the '-l' option of 'ls'.
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ls | 1. Flag -l: Uses the long listing format showing permissions, link count, owner, group, size, modification time, and name. | Outcome: Displays detailed file metadata for each entry read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What does prefixing a command with 'sudo' do?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: sudo | 1. Function: Runs the following command as another user, which is root (UID 0) by default. | 2. Control: Requires a matching rule in /etc/sudoers and normally prompts for the invoking user's own password. | Outcome: Grants elevated root privileges for that single command and records the action in the system log.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What information does 'whois' look up?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: whois | 1. Domain Lookup: Queries WHOIS registry servers for domain registration records such as registrar, creation and expiry dates, and name servers. | 2. IP Lookup: Returns the organization and network block allocated by the regional internet registry. | Outcome: Identifies who registered or owns a domain or IP address read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the 'pwd' command for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: pwd | 1. Function: Prints the absolute path of the current working directory. | Outcome: Shows exactly where the shell is located in the directory tree read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the 'cd' command for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: cd | 1. Function: Changes the shell's current working directory to the target path. | 2. Shortcuts: cd or cd ~ returns to the home directory, cd .. moves up one level, and cd - returns to the previous directory. | Outcome: Moves the shell to a new directory without modifying any files.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the 'mkdir' command for?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: mkdir | 1. Function: Creates a new directory at the given path. | 2. Failure: Errors if the directory already exists or a parent directory is missing. | Outcome: Modifies the filesystem by adding one new empty directory.
+</IDEAL_RESPONSE>

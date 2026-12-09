@@ -1,0 +1,263 @@
+[
+  {
+    "id": "qr_01_pwd",
+    "category": "Linux Core Commands",
+    "prompt": "What does the 'pwd' command do in Linux?",
+    "required_all": [
+      "current",
+      "working",
+      "directory"
+    ],
+    "reference": "Command: 'pwd' | Flag: none | Effect: Prints the full path of the current working directory read-only."
+  },
+  {
+    "id": "qr_02_cd",
+    "category": "Linux Core Commands",
+    "prompt": "What does the 'cd' command do in Linux?",
+    "required_all": [
+      "change",
+      "directory"
+    ],
+    "reference": "Command: 'cd' | Flag: none | Effect: Changes the current shell working directory to the target path."
+  },
+  {
+    "id": "qr_03_ls_l",
+    "category": "Linux Core Commands",
+    "prompt": "What does '-l' do in 'ls -l' on Linux?",
+    "required_all": [
+      "long",
+      "permissions"
+    ],
+    "reference": "Command: 'ls' | Flag: '-l' | Effect: Lists directory contents in long format showing permissions, owner, size, and timestamp read-only."
+  },
+  {
+    "id": "qr_04_mkdir",
+    "category": "Linux Core Commands",
+    "prompt": "What does the 'mkdir' command do in Linux?",
+    "required_all": [
+      "create",
+      "directory"
+    ],
+    "reference": "Command: 'mkdir' | Flag: none | Effect: Creates a new directory at the specified path."
+  },
+  {
+    "id": "qr_05_sudo",
+    "category": "Linux Core Commands",
+    "prompt": "What does 'sudo' do when placed before a Linux command?",
+    "required_all": [
+      "root",
+      "privileges"
+    ],
+    "reference": "Command: 'sudo' | Flag: none | Effect: Executes a single authorized command with elevated root privileges."
+  },
+  {
+    "id": "qr_06_whois",
+    "category": "Linux Recon Commands",
+    "prompt": "What does the 'whois' command do in Linux?",
+    "required_all": [
+      "domain",
+      "registration"
+    ],
+    "reference": "Command: 'whois' | Flag: none | Effect: Queries public domain registration and IP network ownership records read-only."
+  },
+  {
+    "id": "qr_07_chmod_600",
+    "category": "Linux Permissions",
+    "prompt": "What does 'chmod 600' enforce on a Linux file?",
+    "required_all": [
+      "owner",
+      "read",
+      "write"
+    ],
+    "reference": "Command: 'chmod 600' | Flag: '600' | Effect: Grants read and write access to the file owner only while denying group and others."
+  },
+  {
+    "id": "qr_08_ss_tulpn",
+    "category": "Linux Network Flags",
+    "prompt": "What do the flags in 'ss -tulpn' mean?",
+    "required_all": [
+      "tcp",
+      "udp",
+      "listening",
+      "numeric"
+    ],
+    "reference": "Command: 'ss -tulpn' - '-t': Displays TCP sockets. - '-u': Displays UDP sockets. - '-l': Filters listening ports. - '-p': Shows owning PID. - '-n': Keeps addresses numeric. Outcome: Lists listening TCP and UDP sockets with numeric endpoints and PIDs read-only."
+  },
+  {
+    "id": "qr_09_ps_fp",
+    "category": "Linux Process Flags",
+    "prompt": "What do the flags in 'ps -fp <PID>' mean?",
+    "required_all": [
+      "full",
+      "pid"
+    ],
+    "reference": "Command: 'ps -fp <PID>' - '-f': Prints full-format process details including user and parent PID. - '-p': Selects the target PID. Outcome: Displays full process metadata for one PID read-only."
+  },
+  {
+    "id": "qr_10_grep_rnii",
+    "category": "Linux Search Flags",
+    "prompt": "What do the flags in 'grep -rnIi' mean?",
+    "required_all": [
+      "recursive",
+      "line",
+      "binary",
+      "case"
+    ],
+    "reference": "Command: 'grep -rnIi' - '-r': Searches recursively. - '-n': Prints line numbers. - '- I': Skips binary files. - '-i': Matches case-insensitively. Outcome: Searches text recursively with line numbers while ignoring binary files read-only."
+  },
+  {
+    "id": "qr_11_awk_f",
+    "category": "Linux Text Parsing",
+    "prompt": "What does '-F' do in 'awk'?",
+    "required_all": [
+      "field",
+      "separator"
+    ],
+    "reference": "Command: 'awk' | Flag: '-F' | Effect: Sets the input field separator delimiter to split lines into columns read-only."
+  },
+  {
+    "id": "qr_12_sed_n",
+    "category": "Linux Text Parsing",
+    "prompt": "What does 'sed -n \\\"1,20p\\\"' do?",
+    "required_all": [
+      "suppress",
+      "1",
+      "20"
+    ],
+    "reference": "Command: 'sed -n \\\"1,20p\\\"' - '-n': Suppresses automatic line printing. - '1,20p': Prints lines 1 through 20. Outcome: Displays lines 1 to 20 read-only without modifying the file."
+  },
+  {
+    "id": "qr_13_tcpdump_nn_r",
+    "category": "Linux Packet Analysis",
+    "prompt": "What do the flags in 'tcpdump -nn -r capture.pcap' mean?",
+    "required_all": [
+      "numeric",
+      "dns",
+      "read"
+    ],
+    "reference": "Command: 'tcpdump -nn -r capture.pcap' - '-nn': Disables DNS hostname and port-name resolution. - '-r': Reads packets offline from a pcap file. Outcome: Inspects a saved pcap file offline with numeric IPs and ports read-only."
+  },
+  {
+    "id": "qr_14_dev_null",
+    "category": "Linux Streams",
+    "prompt": "What does '2>/dev/null' do at the end of a Linux command?",
+    "required_all": [
+      "stderr",
+      "error",
+      "discard"
+    ],
+    "reference": "Operator: '2>/dev/null' - '2': Targets standard error (stderr). - '/dev/null': Discards output into the null device. Outcome: Suppresses error noise while preserving normal stdout."
+  },
+  {
+    "id": "qr_15_fd_012",
+    "category": "Linux Streams",
+    "prompt": "What do Linux file descriptors '0', '1', and '2' represent?",
+    "required_all": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "reference": "Descriptors: '0', '1', '2' - '0': Standard input (stdin). - '1': Standard output (stdout). - '2': Standard error (stderr). Outcome: Separates input, normal output, and error streams in Linux."
+  },
+  {
+    "id": "qr_16_exit_0_127",
+    "category": "Linux Exit Codes",
+    "prompt": "What is the difference between exit code '0' and exit code '127' in Bash?",
+    "required_all": [
+      "success",
+      "not found"
+    ],
+    "reference": "Exit Codes: '0' vs '127' - '0': Command completed successfully with zero errors. - '127': Command not found in system PATH. Outcome: Distinguishes clean execution from a missing or misspelled command."
+  },
+  {
+    "id": "qr_17_root_uid_0",
+    "category": "Linux Identity",
+    "prompt": "What is the immutable User ID ('UID') of the 'root' account in Linux?",
+    "required_all": [
+      "0",
+      "root"
+    ],
+    "reference": "Account: 'root' | Constant: 'UID 0' | Effect: Grants unrestricted administrative privileges across the Linux kernel and filesystem."
+  },
+  {
+    "id": "qr_18_loopback",
+    "category": "Networking Constants",
+    "prompt": "What is the immutable function of IPv4 address '127.0.0.1'?",
+    "required_all": [
+      "loopback",
+      "local"
+    ],
+    "reference": "Address: '127.0.0.1' | Type: IPv4 Loopback | Effect: Routes network traffic internally back to the local host without using a physical network interface."
+  },
+  {
+    "id": "qr_19_port_22",
+    "category": "Core Ports",
+    "prompt": "What is 'TCP port 22' used for?",
+    "required_all": [
+      "ssh",
+      "encrypted"
+    ],
+    "reference": "Port: 'TCP 22' | Service: Secure Shell ('SSH') | Effect: Provides encrypted remote terminal administration and secure file transfer."
+  },
+  {
+    "id": "qr_20_port_53",
+    "category": "Core Ports",
+    "prompt": "What service uses 'UDP port 53' and 'TCP port 53'?",
+    "required_all": [
+      "dns",
+      "domain"
+    ],
+    "reference": "Port: 'UDP/TCP 53' | Service: Domain Name System ('DNS') | Effect: Resolves domain names to IP addresses over UDP and handles zone transfers over TCP."
+  },
+  {
+    "id": "qr_21_port_443",
+    "category": "Core Ports",
+    "prompt": "What is 'TCP port 443' used for?",
+    "required_all": [
+      "https",
+      "tls"
+    ],
+    "reference": "Port: 'TCP 443' | Service: 'HTTPS' | Effect: Secures web traffic end-to-end using Transport Layer Security ('TLS')."
+  },
+  {
+    "id": "qr_22_port_445",
+    "category": "Core Ports",
+    "prompt": "What service uses 'TCP port 445'?",
+    "required_all": [
+      "smb",
+      "file"
+    ],
+    "reference": "Port: 'TCP 445' | Service: Server Message Block ('SMB') | Effect: Provides Windows file and resource sharing over TCP/IP."
+  },
+  {
+    "id": "qr_23_http_401_403",
+    "category": "HTTP Constants",
+    "prompt": "What is the difference between 'HTTP 401' and 'HTTP 403'?",
+    "required_all": [
+      "authentication",
+      "forbidden"
+    ],
+    "reference": "Status Codes: 'HTTP 401' vs 'HTTP 403' - '401 Unauthorized': Authentication credentials are missing or invalid. - '403 Forbidden': Identity is verified but access permission is denied. Outcome: Separates failed authentication from denied authorization."
+  },
+  {
+    "id": "qr_24_sha256",
+    "category": "Crypto Constants",
+    "prompt": "Why cannot a 'SHA-256' hash digest be decrypted?",
+    "required_all": [
+      "one-way",
+      "256"
+    ],
+    "reference": "Algorithm: 'SHA-256' | Property: One-way cryptographic hash | Effect: Produces an irreversible 256-bit digest with no decryption key."
+  },
+  {
+    "id": "qr_25_netstat_ano",
+    "category": "Windows Cross-Check",
+    "prompt": "What do the flags in 'netstat -ano' mean on Windows?",
+    "required_all": [
+      "all",
+      "numeric",
+      "pid"
+    ],
+    "reference": "Command: 'netstat -ano' - '-a': Displays all active connections and listening ports. - '-n': Displays numeric IP addresses and ports. - '-o': Displays the owning Process ID ('PID'). Outcome: Lists all Windows sockets with numeric endpoints and PIDs read-only."
+  }
+]

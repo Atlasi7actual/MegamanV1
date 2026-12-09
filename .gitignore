@@ -1,0 +1,44 @@
+# Ignore generated environments, caches, downloaded models, and run outputs.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Editor / assistant local state
+.claude/
+.vscode/
+.idea/
+
+# Downloaded base models and everything produced from them (large; license-bound).
+# Publish adapters on the Hugging Face Hub instead of committing weights.
+models/*
+!models/.gitkeep
+adapters/*
+!adapters/.gitkeep
+merged_models/*
+!merged_models/.gitkeep
+gguf_exports/
+*.safetensors
+*.gguf
+*.bin
+
+# Evaluation output (contains absolute local paths and full model generations).
+eval_reports/*.json
+
+# Local snapshots and backups
+archive/
+*.bak
+
+# Scratch and superseded corpora. data/input.txt and data/input_imperative.txt are
+# the published corpora; remove a line here if you also want to publish a raw copy.
+/input.txt
+/input_imperative.txt
+/raw_inputLMv5ftest.txt
+/Legomanv5 backup72.txt
+data/raw_*.txt
+data/inputhold.txt
+# Exact duplicate of the root fix_and_clean_corpus.py (and broken from this folder).
+data/fix_and_clean_corpus.py
+
+# Kept private by choice: a printed search page, not rubric content.
+eval_rubrics/won_honnit_rubric.pdf

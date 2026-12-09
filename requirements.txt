@@ -1,0 +1,8 @@
+# Core runtime dependencies for the local Flask and LoRA workbench.
+Flask>=3.0,<4.0
+torch>=2.2
+transformers>=4.45,<5.0
+peft>=0.13,<1.0
+accelerate>=0.34
+safetensors>=0.4
+psutil>=5.9

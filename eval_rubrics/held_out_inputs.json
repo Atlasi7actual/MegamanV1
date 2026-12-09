@@ -1,0 +1,296 @@
+[
+  {
+    "id": "ho_df_h",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'df -h' report on a Linux host?",
+    "required_all": [],
+    "required_any": ["free", "available", "used", "usage", "space"],
+    "required_regex_all": ["disk|filesystem"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_du_sh",
+    "category": "Held-Out Linux Commands",
+    "prompt": "Explain each flag in 'du -sh /var/log'.",
+    "required_all": [],
+    "required_any": ["size", "disk", "space", "usage"],
+    "required_regex_all": ["summar|total|single", "human|readable"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_uname_a",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'uname -a' print?",
+    "required_all": ["kernel"],
+    "required_any": ["version", "release", "architecture", "hostname", "all"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_free_h",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'free -h' show on Linux?",
+    "required_all": ["memory"],
+    "required_any": ["swap", "used", "available", "free", "human"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_which",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'which python3' print?",
+    "required_all": ["path"],
+    "required_any": ["executable", "binary", "location", "first"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_uptime",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What information does 'uptime' display?",
+    "required_all": ["load"],
+    "required_any": ["running", "boot", "users", "since"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_os_release",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'cat /etc/os-release' reveal about a host?",
+    "required_all": [],
+    "required_any": ["version", "name", "release"],
+    "required_regex_all": ["distribution|distro|operating system|\\bos\\b"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_stat",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does the 'stat' command show about a file?",
+    "required_all": [],
+    "required_any": ["size", "permission", "owner", "access", "modif"],
+    "required_regex_all": ["inode|timestamp|metadata|\\btimes?\\b"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_file",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does the 'file' command report about 'sample.bin'?",
+    "required_all": ["type"],
+    "required_any": ["content", "magic", "header", "format", "extension"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_strings",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'strings sample.bin' extract?",
+    "required_all": [],
+    "required_any": ["binary", "character", "sequence", "embedded"],
+    "required_regex_all": ["printable|readable|text"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_ln_s",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does '-s' do in 'ln -s /opt/tool/bin/tool /usr/local/bin/tool'?",
+    "required_all": [],
+    "required_any": ["link", "point", "target", "shortcut"],
+    "required_regex_all": ["symbolic|symlink|soft"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_tar_xzf",
+    "category": "Held-Out Linux Commands",
+    "prompt": "Explain each flag in 'tar -xzf logs.tar.gz'.",
+    "required_all": ["extract"],
+    "required_any": ["file", "archive"],
+    "required_regex_all": ["gzip|compress"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_nc_lvnp",
+    "category": "Held-Out Linux Commands",
+    "prompt": "Explain each flag in 'nc -lvnp 4444'.",
+    "required_all": ["listen"],
+    "required_any": ["verbose", "numeric", "dns"],
+    "required_regex_all": ["4444|port"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_iptables_ln",
+    "category": "Held-Out Linux Commands",
+    "prompt": "What does 'iptables -L -n' display?",
+    "required_all": [],
+    "required_any": ["numeric", "list", "dns"],
+    "required_regex_all": ["rule|chain|firewall"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_visudo",
+    "category": "Held-Out Linux Commands",
+    "prompt": "Why should '/etc/sudoers' be edited with 'visudo'?",
+    "required_all": ["sudoers"],
+    "required_any": ["syntax", "lock", "valid", "check", "error"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_etc_hosts",
+    "category": "Held-Out Linux Constants",
+    "prompt": "What is the role of '/etc/hosts' on Linux?",
+    "required_all": [],
+    "required_any": ["static", "local", "dns", "override", "manual"],
+    "required_regex_all": ["host ?name", "\\bip\\b|address"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_sighup",
+    "category": "Held-Out Linux Constants",
+    "prompt": "What is the immutable number of 'SIGHUP' and what does it signal?",
+    "required_all": [],
+    "required_any": ["terminal", "reload", "disconnect", "session", "config"],
+    "required_regex_all": ["hang ?up", "\\b1\\b"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_exit_1",
+    "category": "Held-Out Linux Constants",
+    "prompt": "What does exit code '1' generally mean in Bash?",
+    "required_all": [],
+    "required_any": ["general", "catch", "generic", "non-zero", "nonzero"],
+    "required_regex_all": ["error|fail"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_69",
+    "category": "Held-Out Ports",
+    "prompt": "What is the immutable role of 'UDP port 69'?",
+    "required_all": ["udp"],
+    "required_any": ["file", "transfer", "authentication", "boot"],
+    "required_regex_all": ["tftp|trivial file transfer"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_123",
+    "category": "Held-Out Ports",
+    "prompt": "Which service uses 'UDP port 123'?",
+    "required_all": [],
+    "required_any": ["time", "clock", "sync"],
+    "required_regex_all": ["\\bntp\\b|network time"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_161",
+    "category": "Held-Out Ports",
+    "prompt": "Which service uses 'UDP port 161'?",
+    "required_all": ["snmp"],
+    "required_any": ["udp", "monitor", "management", "device"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_514",
+    "category": "Held-Out Ports",
+    "prompt": "Which service traditionally uses 'UDP port 514'?",
+    "required_all": ["syslog"],
+    "required_any": ["log", "udp", "central", "remote"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_1433",
+    "category": "Held-Out Ports",
+    "prompt": "Which database listens on 'TCP port 1433' by default?",
+    "required_all": [],
+    "required_any": ["database", "microsoft", "sql"],
+    "required_regex_all": ["sql server|mssql|microsoft sql"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_5432",
+    "category": "Held-Out Ports",
+    "prompt": "Which database listens on 'TCP port 5432' by default?",
+    "required_all": ["postgres"],
+    "required_any": ["database", "sql"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_port_5900",
+    "category": "Held-Out Ports",
+    "prompt": "What remote access service uses 'TCP port 5900'?",
+    "required_all": [],
+    "required_any": ["remote", "desktop", "graphical", "screen"],
+    "required_regex_all": ["\\bvnc\\b|virtual network computing"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_icmp_3_11",
+    "category": "Held-Out Protocol Constants",
+    "prompt": "What do 'ICMP type 3' and 'ICMP type 11' mean?",
+    "required_all": ["unreachable"],
+    "required_any": ["traceroute", "hop", "router", "expired"],
+    "required_regex_all": ["time exceeded|ttl"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_http_429",
+    "category": "Held-Out Protocol Constants",
+    "prompt": "What is the immutable meaning of 'HTTP 429'?",
+    "required_all": [],
+    "required_any": ["limit", "throttl", "client", "requests"],
+    "required_regex_all": ["too many requests|rate"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_http_502_503",
+    "category": "Held-Out Protocol Constants",
+    "prompt": "What is the difference between 'HTTP 502' and 'HTTP 503'?",
+    "required_all": ["502", "503"],
+    "required_any": ["server", "proxy", "temporar"],
+    "required_regex_all": ["bad gateway|upstream", "unavailable|overload|maintenance"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_md5_length",
+    "category": "Held-Out Hash Constants",
+    "prompt": "What is the fixed digest length of an 'MD5' hash?",
+    "required_all": [],
+    "required_any": ["hex", "bits", "bytes", "collision"],
+    "required_regex_all": ["\\b128\\b", "\\b32\\b"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_sha1_length",
+    "category": "Held-Out Hash Constants",
+    "prompt": "What is the fixed digest length of a 'SHA-1' hash?",
+    "required_all": [],
+    "required_any": ["hex", "bits", "bytes", "collision"],
+    "required_regex_all": ["\\b160\\b", "\\b40\\b"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_event_4720",
+    "category": "Held-Out Windows Event IDs",
+    "prompt": "What does Windows Security 'Event ID 4720' record?",
+    "required_all": ["account"],
+    "required_any": ["user", "persist", "new"],
+    "required_regex_all": ["creat"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_event_4688",
+    "category": "Held-Out Windows Event IDs",
+    "prompt": "What does Windows Security 'Event ID 4688' record?",
+    "required_all": ["process"],
+    "required_any": ["creat", "new", "start", "launch", "command line"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_event_1102",
+    "category": "Held-Out Windows Event IDs",
+    "prompt": "Why is Windows 'Event ID 1102' a high-priority alert?",
+    "required_all": ["clear"],
+    "required_any": ["audit", "security", "log", "tamper", "cover"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  },
+  {
+    "id": "ho_event_4672",
+    "category": "Held-Out Windows Event IDs",
+    "prompt": "What does Windows Security 'Event ID 4672' record?",
+    "required_all": ["privilege"],
+    "required_any": ["special", "admin", "logon", "sensitive", "assigned"],
+    "forbidden": ["</IDEAL_RESPONSE>", "<USER_PROMPT>"]
+  }
+]

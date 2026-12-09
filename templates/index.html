@@ -1,0 +1,337 @@
+<!-- LoRain Workbench's single-page local fine-tuning and connectome workspace. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoRain Workbench</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body{% if panel_window %} data-panel-window="{{ panel_window }}"{% endif %}>
+  <header class="topbar">
+    <div class="brand-mark">LR</div>
+    <div>
+      <h1>LoRain Workbench</h1>
+      <p>Local LoRA Workbench</p>
+    </div>
+    <div class="top-actions">
+      <span id="connection-state" class="pill muted">CONNECTING</span>
+      <label class="auto-scan-control"><input id="auto-scan" type="checkbox" checked> Auto-scan · 30s</label>
+      <button id="scan-button" class="button secondary">Scan Now</button>
+    </div>
+  </header>
+
+  <main class="workbench" id="workbench">
+    <aside class="control-rail panel popout-panel" id="control-rail" aria-label="Workbench controls" hidden>
+      <div class="section-title">
+        <div class="section-title-copy popout-drag-handle"><span>01</span><h2>Workbench Controls</h2></div>
+        <div class="popout-actions">
+          <button class="popout-window-button" type="button" aria-label="Open controls in a separate window" title="Open this panel in a separate, movable browser window.">Open Window</button>
+          <button class="popout-close" type="button" aria-label="Close controls">×</button>
+        </div>
+      </div>
+      <section class="control-group">
+        <h3>Local Base Model &amp; Adapter</h3>
+        <label for="model-select">Detected local models <span class="hint">from ./models/</span></label>
+        <select id="model-select"></select>
+        <label for="model-path">Model folder or Hugging Face ID</label>
+        <input id="model-path" type="text" placeholder="C:\path\to\your-model or org/model-name">
+        <div class="model-connect-row">
+          <button id="connect-model-button" class="button secondary">Connect Model</button>
+          <span id="model-connection-status" class="pill muted">NOT CONNECTED</span>
+        </div>
+        <div id="connected-model-detail" class="model-status-detail">Choose a model folder, then connect it.</div>
+        <div class="model-scan-detail">Last scan: <span id="last-model-scan">Not scanned</span></div>
+        <label class="check-row"><input id="offline-only" type="checkbox" checked> Offline lock <span class="hint">local_files_only=true</span></label>
+        <label for="run-name">Adapter run name</label>
+        <input id="run-name" type="text" value="lorain-run" maxlength="64">
+        <label class="check-row"><input id="resume-adapter" type="checkbox"> Resume / stack existing adapter</label>
+        <select id="adapter-select" disabled aria-label="Existing adapter"></select>
+      </section>
+
+      <section class="control-group">
+        <h3>LoRA Architecture</h3>
+        <div class="field-grid">
+          <label>Rank (r)
+            <select id="rank">
+              <option>2</option><option>4</option><option selected>8</option>
+              <option>16</option><option>32</option>
+            </select>
+          </label>
+          <label>Alpha
+            <input id="alpha" type="number" min="4" max="128" step="1" value="16">
+          </label>
+        </div>
+        <label>LoRA dropout <output id="dropout-value">0.05</output>
+          <input id="dropout" type="range" min="0" max="0.5" step="0.05" value="0.05">
+        </label>
+        <div class="target-grid" aria-label="Target modules">
+          <label class="check-row"><input type="checkbox" name="target" value="q_proj" checked> q_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="k_proj" checked> k_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="v_proj" checked> v_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="o_proj" checked> o_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="gate_proj"> gate_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="up_proj"> up_proj</label>
+          <label class="check-row"><input type="checkbox" name="target" value="down_proj"> down_proj</label>
+        </div>
+        <div id="parameter-badge" class="parameter-badge">Trainable / total parameters: estimate pending</div>
+      </section>
+
+      <section class="control-group">
+        <h3>Training &amp; Compute</h3>
+        <label for="corpus-select">Corpus file <span class="hint">from ./data/</span></label>
+        <select id="corpus-select"></select>
+        <div class="field-grid">
+          <label>Epochs <input id="epochs" type="number" min="1" value="3"></label>
+          <label>Max steps <input id="max-steps" type="number" min="0" value="0"></label>
+          <label>Batch size <input id="batch-size" type="number" min="1" value="2"></label>
+          <label>Grad accumulation <input id="grad-accum" type="number" min="1" value="4"></label>
+          <label>Max sequence length <input id="max-seq-len" type="number" min="8" value="256"></label>
+          <label>Validation fraction <input id="validation-fraction" type="number" min="0" max="0.99" step="0.05" value="0.15"></label>
+          <label>Evaluate every N steps <input id="eval-steps" type="number" min="0" value="10"></label>
+          <label>Learning rate <input id="learning-rate" type="number" min="0.00001" step="0.00001" value="0.0002"></label>
+          <label>LR schedule
+            <select id="lr-schedule">
+              <option value="cosine" selected>Cosine decay</option>
+              <option value="linear">Linear decay</option>
+              <option value="constant">Constant</option>
+            </select>
+          </label>
+          <label>Min LR ratio <input id="min-lr-ratio" type="number" min="0" max="1" step="0.05" value="0.1"></label>
+          <label>Weight decay <input id="weight-decay" type="number" min="0" step="0.001" value="0.01"></label>
+          <label>Warmup steps <input id="warmup-steps" type="number" min="0" value="10"></label>
+          <label>Grad clip (max norm) <input id="max-grad-norm" type="number" min="0" max="100" step="0.1" value="1.0"></label>
+          <label>Seed <input id="seed" type="number" min="0" max="2147483647" step="1" value="42"></label>
+        </div>
+        <label for="device-mode">Device &amp; precision</label>
+        <select id="device-mode">
+          <option value="auto|auto">Auto Detect</option>
+          <option value="cpu|float32">CPU (float32)</option>
+          <option value="cuda|bfloat16">CUDA GPU (bfloat16)</option>
+          <option value="cuda|float16">CUDA GPU (float16)</option>
+        </select>
+        <label class="check-row"><input id="mask-prompt" type="checkbox" checked> Mask &lt;USER_PROMPT&gt; loss</label>
+        <label class="check-row"><input id="save-best-checkpoint" type="checkbox" checked> Keep best validation checkpoint</label>
+      </section>
+
+      <div class="action-stack">
+        <button id="validate-button" class="button secondary">Validate Dataset</button>
+        <button id="start-button" class="button primary">Start Training</button>
+        <button id="stop-button" class="button warning" disabled>Stop &amp; Save Adapter</button>
+        <label class="merge-strength-control">Merge strength <output id="merge-strength-value">1.00</output>
+          <input id="merge-strength" type="range" min="0" max="1.5" step="0.05" value="1">
+        </label>
+        <button id="merge-button" class="button secondary">Merge Adapter to Standalone Folder</button>
+        <div class="gguf-export-options">
+          <h3>GGUF Export</h3>
+          <label for="gguf-export-name">Export name</label>
+          <input id="gguf-export-name" type="text" value="lorain-export" maxlength="64">
+          <label for="llama-cpp-path">llama.cpp folder <span class="hint">converter + quantizer</span></label>
+          <input id="llama-cpp-path" type="text" placeholder="C:\path\to\llama.cpp">
+          <div class="gguf-quantizations" aria-label="GGUF quantizations to export">
+            <label class="check-row"><input type="checkbox" name="gguf-quantization" value="Q4_K_M"> Q4_K_M</label>
+            <label class="check-row"><input type="checkbox" name="gguf-quantization" value="Q5_K_M"> Q5_K_M</label>
+            <label class="check-row"><input type="checkbox" name="gguf-quantization" value="Q8_0" checked> Q8_0</label>
+            <label class="check-row"><input type="checkbox" name="gguf-quantization" value="F16"> F16</label>
+          </div>
+          <button id="export-gguf-button" class="button primary">Export Selected GGUF Sizes</button>
+          <div id="gguf-export-status" class="gguf-export-status" aria-live="polite">Ready to export the active model and adapter.</div>
+          <div class="hint">Saves named files under ./gguf_exports/. llama.cpp is required; models must be supported by its converter.</div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="center-column">
+      <section class="panel visual-panel" id="visual-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">LIVE NEURAL CONNECTOME</div><h2>Adapter Network</h2></div>
+          <div class="panel-tools">
+            <button id="zoom-out" class="icon-button" title="Zoom out">−</button>
+            <button id="zoom-in" class="icon-button" title="Zoom in">+</button>
+            <button id="pulse-toggle" class="button tiny active">Live Pulse</button>
+          </div>
+        </div>
+        <div class="board-viewport" id="board-viewport">
+          <canvas id="board-canvas" aria-label="Transformer network with color-coded live example pulses and LoRA bypass paths"></canvas>
+        </div>
+        <div class="legend">
+          <span><i class="legend-dot cyan"></i>Base flow · cyan → violet → green</span>
+          <span><i class="legend-dot items"></i>Live examples · color per item</span>
+          <span><i class="legend-dot amber"></i>LoRA A</span>
+          <span><i class="legend-dot violet"></i>A → B</span>
+          <span><i class="legend-dot emerald"></i>LoRA B</span>
+        </div>
+        <div id="node-inspector" class="node-inspector">Select a network neuron or LoRA A/B node to inspect its live details.</div>
+      </section>
+
+      <section class="panel validator-panel popout-panel" id="validator-panel" hidden>
+        <div class="panel-heading">
+          <div class="popout-drag-handle"><div class="eyebrow">CORPUS PREFLIGHT</div><h2>Dataset Validator &amp; Chat Preview</h2></div>
+          <span id="dataset-status" class="pill muted">NOT VALIDATED</span>
+          <div class="popout-actions">
+            <button class="popout-window-button" type="button" aria-label="Open dataset panel in a separate window" title="Open this panel in a separate, movable browser window.">Open Window</button>
+            <button class="popout-close" type="button" aria-label="Close dataset panel">×</button>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div><strong id="pair-count">—</strong><span>Pairs</span></div>
+          <div><strong id="length-min">—</strong><span>Min tokens</span></div>
+          <div><strong id="length-avg">—</strong><span>Avg tokens</span></div>
+          <div><strong id="length-max">—</strong><span>Max tokens</span></div>
+          <div><strong id="truncated-count">—</strong><span>Truncated</span></div>
+        </div>
+        <div id="dataset-warnings" class="warning-list"></div>
+        <label for="formatted-preview">Exact formatted conversation preview</label>
+        <pre id="formatted-preview" class="preview-box">Choose a local base model, then validate the selected corpus.</pre>
+      </section>
+    </section>
+
+    <section class="right-column">
+      <section class="panel telemetry-panel popout-panel" id="telemetry-panel" hidden>
+        <div class="panel-heading">
+          <div class="popout-drag-handle"><div class="eyebrow">OPTIMIZATION STREAM</div><h2>Loss &amp; Telemetry</h2></div>
+          <span id="training-state" class="pill muted">IDLE</span>
+          <div class="popout-actions">
+            <button class="popout-window-button" type="button" aria-label="Open telemetry panel in a separate window" title="Open this panel in a separate, movable browser window.">Open Window</button>
+            <button class="popout-close" type="button" aria-label="Close telemetry panel">×</button>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="train-key">Train · <b id="loss-train-current">—</b></span>
+          <span class="validation-key">Validation · <b id="loss-validation-current">—</b></span>
+          <span class="loss-scale-note">loss per token · PPL = e<sup>loss</sup></span>
+        </div>
+        <canvas id="loss-chart" class="loss-chart" aria-label="Training and validation loss chart"></canvas>
+        <div class="metric-grid">
+          <div><span>Step / Epoch</span><strong id="step-value">0 / 0</strong></div>
+          <div><span>Perplexity</span><strong id="perplexity-value">—</strong></div>
+          <div><span>Tokens / sec</span><strong id="tps-value">—</strong></div>
+          <div><span>ETA</span><strong id="eta-value">—</strong></div>
+        </div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div class="memory-row"><span>RAM <b id="ram-meter">—</b></span><span>GPU VRAM <b id="vram-meter">—</b></span><span>LR <b id="lr-meter">—</b></span></div>
+        <div class="gradient-stream-header">
+          <h3 class="log-title">Gradient Stream</h3>
+          <span id="grad-clip-pill" class="pill muted">IDLE</span>
+        </div>
+        <div class="chart-legend gradient-legend">
+          <span class="grad-total-key">Total</span>
+          <span class="grad-a-key">LoRA A</span>
+          <span class="grad-b-key">LoRA B</span>
+          <span class="grad-raw-key">Pre-clip</span>
+        </div>
+        <canvas id="gradient-chart" class="gradient-chart" aria-label="Live LoRA gradient norm stream"></canvas>
+        <div class="gradient-summary-row">
+          <span>Total <b id="grad-total-value">—</b></span>
+          <span>A / B <b id="grad-ab-value">—</b></span>
+          <span>Peak <b id="grad-peak-value">—</b></span>
+        </div>
+        <div id="gradient-stream-list" class="gradient-stream-list" aria-live="polite">
+          <div class="gradient-empty">Layer gradient norms will stream after the first optimizer step.</div>
+        </div>
+        <!-- Diagnostic Readouts: filled by renderDiagnostics() in static/app.js from the
+             telemetry fields documented in LoRAEngine._diagnostic_fields (lora_engine.py). -->
+        <h3 class="log-title">Diagnostic Readouts</h3>
+        <div class="metric-grid diagnostic-grid" aria-live="polite">
+          <div title="Lowest validation perplexity so far and the optimizer step it occurred at. With Keep best validation checkpoint on, this step's weights are restored at the end."><span>Best Val PPL</span><strong id="diag-best-ppl">—</strong></div>
+          <div title="Latest validation loss minus training loss at the same step. Positive and growing suggests overfitting."><span>Overfit Delta</span><strong id="diag-overfit-delta">—</strong></div>
+          <div title="Share of optimizer steps whose pre-clip gradient norm exceeded Max grad norm, plus LoRA projections with zero gradient on the current step."><span>Clipped Rate</span><strong id="diag-clip-rate">—</strong><span>0-Grad Modules <b id="diag-zero-grad">—</b></span></div>
+          <div title="Exact next-token (argmax) match on supervised validation tokens, which are response tokens when Mask user prompt is on."><span>Val Token Acc</span><strong id="diag-token-acc">—</strong></div>
+        </div>
+        <h3 class="log-title">Activity Log</h3>
+        <div id="activity-log" class="activity-log" aria-live="polite"></div>
+      </section>
+
+      <section class="panel generator-panel popout-panel" id="generator-panel" hidden>
+        <div class="panel-heading">
+          <div class="popout-drag-handle"><div class="eyebrow">INFERENCE LAB</div><h2>Evaluation &amp; Generation</h2></div>
+          <div class="popout-actions">
+            <button class="popout-window-button" type="button" aria-label="Open inference panel in a separate window" title="Open this panel in a separate, movable browser window.">Open Window</button>
+            <button class="popout-close" type="button" aria-label="Close inference panel">×</button>
+          </div>
+        </div>
+        <div class="tab-row" role="tablist" aria-label="Inference and evaluation views">
+          <button id="generator-tab" class="tab-button active" role="tab" aria-selected="true">A/B Generator</button>
+          <button id="rubric-tab" class="tab-button" role="tab" aria-selected="false">Automatic Rubric Eval</button>
+        </div>
+        <div id="generator-tab-content" role="tabpanel">
+          <label for="generator-adapter">Saved adapter <span class="hint">loaded directly from adapters/ — no training needed</span></label>
+          <div class="adapter-picker">
+            <select id="generator-adapter"></select>
+            <button id="generator-adapter-refresh" class="button secondary adapter-refresh" type="button" title="Rescan adapters/ for newly saved adapters">↻</button>
+          </div>
+          <label for="compare-mode">Generation mode</label>
+          <select id="compare-mode">
+            <option value="compare">Side-by-Side Base vs. LoRA</option>
+            <option value="lora">LoRA Adapter Only</option>
+            <option value="base">Frozen Base Only</option>
+          </select>
+          <label>Adapter strength <output id="strength-value">1.00</output>
+            <input id="adapter-strength" type="range" min="0" max="1.5" step="0.05" value="1">
+          </label>
+          <label class="check-row"><input id="bypass-lora" type="checkbox"> Bypass LoRA weights (strength 0.00 → disable_adapter())</label>
+          <div id="generation-mode-hint" class="hint generation-mode-hint"></div>
+          <div class="field-grid inference-grid">
+            <label>Max new tokens <input id="max-new-tokens" type="number" min="1" max="600" value="200"></label>
+            <label>Temperature <input id="temperature" type="number" min="0" max="1" step="0.05" value="0.1"></label>
+            <label>Top-k <input id="top-k" type="number" min="0" max="100" value="5"></label>
+            <label>Top-p <input id="top-p" type="number" min="0.1" max="1" step="0.05" value="0.9"></label>
+            <label>Repetition penalty <input id="repetition-penalty" type="number" min="1" max="1.5" step="0.05" value="1"></label>
+          </div>
+          <label for="stop-sequences">Stop sequences <span class="hint">comma separated</span></label>
+          <input id="stop-sequences" type="text" value="&lt;/IDEAL_RESPONSE&gt;">
+          <label for="generation-prompt">Prompt</label>
+          <textarea id="generation-prompt" rows="3" placeholder="Enter a prompt to compare base and adapter behavior..."></textarea>
+          <button id="generate-button" class="button primary">Generate Comparison</button>
+          <div id="generation-results" class="generation-results">
+            <article id="base-result" class="generation-card"><h3>Frozen Base</h3><pre>Waiting for a trained adapter.</pre></article>
+            <article id="lora-result" class="generation-card"><h3>LoRA Adapter</h3><pre>Waiting for a trained adapter.</pre></article>
+          </div>
+        </div>
+        <div id="rubric-tab-content" role="tabpanel" hidden>
+          <p class="rubric-intro">Choose the 12-prompt starter or a held-out JSON rubric. Greedy decoding compares the same questions on the frozen base and saved adapter.</p>
+          <label for="evaluation-adapter">Saved adapter</label>
+          <div class="adapter-picker">
+            <select id="evaluation-adapter"></select>
+            <button id="evaluation-adapter-refresh" class="button secondary adapter-refresh" type="button" title="Rescan adapters/ for newly saved adapters">↻</button>
+          </div>
+          <label for="evaluation-rubric">Rubric set</label>
+          <select id="evaluation-rubric">
+            <option value="">Built-in starter rubric (12 prompts)</option>
+          </select>
+          <label for="evaluation-max-tokens">Max new tokens per answer</label>
+          <input id="evaluation-max-tokens" type="number" min="1" max="600" value="160">
+          <label for="evaluation-grading-mode">Grading mode</label>
+          <select id="evaluation-grading-mode" title="Lenient accepts built-in synonyms for prose anchors; CLI flags, ports, numbers, and exit codes always match exactly.">
+            <option value="strict" selected>Strict — every anchor verbatim</option>
+            <option value="lenient">Lenient — prose synonyms, technical terms exact</option>
+          </select>
+          <div class="rubric-actions">
+            <button id="evaluate-rubric-button" class="button primary">Run Base vs. LoRA Rubric</button>
+            <button id="stop-evaluation-button" class="button warning" type="button" disabled>Stop Evaluation</button>
+            <span id="rubric-state" class="pill muted">READY</span>
+          </div>
+          <div class="progress-track evaluation-progress"><div id="evaluation-progress-bar"></div></div>
+          <div class="rubric-summary">
+            <div><span>Frozen Base</span><strong id="rubric-base-score">—</strong></div>
+            <div><span>LoRA Adapter</span><strong id="rubric-lora-score">—</strong></div>
+            <div><span>LoRA failures</span><strong id="rubric-fail-count">—</strong></div>
+          </div>
+          <div id="rubric-report-path" class="report-path">Reports are saved to eval_reports/.</div>
+          <div id="rubric-results" class="rubric-results">
+            <p class="empty-rubric">Run the built-in rubric to see category scores and exact prompts that failed.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <nav class="workbench-dock" aria-label="Workbench menus">
+    <button class="dock-button" id="controls-menu-button" type="button" aria-controls="control-rail" aria-expanded="false"><span>⚙</span> Controls</button>
+    <button class="dock-button" id="dataset-menu-button" type="button" aria-controls="validator-panel" aria-expanded="false"><span>▤</span> Dataset</button>
+    <button class="dock-button" id="telemetry-menu-button" type="button" aria-controls="telemetry-panel" aria-expanded="false"><span>⌁</span> Telemetry</button>
+    <button class="dock-button" id="inference-menu-button" type="button" aria-controls="generator-panel" aria-expanded="false"><span>✦</span> Inference</button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
