@@ -1446,3 +1446,38 @@ What is the 'mkdir' command for?
 <IDEAL_RESPONSE>
 Command: mkdir | 1. Function: Creates a new directory at the given path. | 2. Failure: Errors if the directory already exists or a parent directory is missing. | Outcome: Modifies the filesystem by adding one new empty directory.
 </IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in 'ss -tulpn' mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: ss -tulpn | 1. Flag -t: Displays TCP sockets. | 2. Flag -u: Displays UDP sockets. | 3. Flag -l: Filters for listening ports. | 4. Flag -p: Shows the owning process and PID. | 5. Flag -n: Keeps IP addresses and ports numeric without DNS resolution. | Outcome: Lists listening TCP and UDP sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in 'grep -rnIi' mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: grep -rnIi | 1. Flag -r: Searches directories recursively. | 2. Flag -n: Prints matching line numbers. | 3. Flag -I: Skips binary files. | 4. Flag -i: Performs case-insensitive matching. | Outcome: Executes a recursive, case-insensitive text search with line numbers while ignoring binary files read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in 'tcpdump -nn -r capture.pcap' mean?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: tcpdump -nn -r capture.pcap | 1. Flag -nn: Disables DNS hostname and port-name resolution to keep addresses and ports numeric. | 2. Flag -r: Reads packets offline from a saved capture file. | Outcome: Inspects saved pcap traffic offline with numeric IP addresses and ports read-only.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What is the immutable function of IPv4 address '127.0.0.1'?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Address: 127.0.0.1 (IPv4 Loopback) | 1. Function: Routes loopback network traffic internally back to the local host network stack without external interface exposure. | Outcome: Enables local loopback communication isolated to the local machine.
+</IDEAL_RESPONSE>
+
+<USER_PROMPT>
+What do the flags in 'netstat -ano' mean on Windows?
+</USER_PROMPT>
+<IDEAL_RESPONSE>
+Command: netstat -ano | 1. Flag -a: Displays all active connections and listening ports. | 2. Flag -n: Keeps IP addresses and port numbers numeric. | 3. Flag -o: Displays the owning Process ID (PID) for each socket. | Outcome: Lists all active and listening Windows sockets with numeric endpoints and owning PIDs read-only.
+</IDEAL_RESPONSE>
